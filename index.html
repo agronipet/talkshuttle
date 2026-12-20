@@ -91,19 +91,23 @@
       <!-- ==================== TAB 1: LIVE VOICE ==================== -->
       <section id="tab-live" class="h-full flex flex-col">
 
-        <!-- Live Controls Strip (Real software-capable controls only) -->
-        <div class="shrink-0 px-3 py-2 bg-white/90 border-b border-[#112740]/8 flex items-center justify-between gap-1.5">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <button id="btn-toggle-audio-out" type="button" onclick="toggleAudioOutput()" class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#112740]/8 text-[#112740] border border-[#112740]/15 transition">
+        <!-- Live Controls Strip (Mode + Real software-capable controls) -->
+        <div class="shrink-0 px-3 py-2 bg-white/90 border-b border-[#112740]/8 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-toggle-live-mode" type="button" onclick="toggleLiveMode()" class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#112740] text-white border border-[#112740] transition" title="일상회화 / 비즈니스 무역 통역 모드 전환">
+              <span id="live-mode-icon">💼</span>
+              <span id="live-mode-label">비즈니스</span>
+            </button>
+            <button id="btn-toggle-audio-out" type="button" onclick="toggleAudioOutput()" class="whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-[#112740]/8 text-[#112740] border border-[#112740]/15 transition">
               <span id="audio-out-icon">🔊</span>
               <span id="audio-out-label">음성 출력</span>
             </button>
-            <button id="btn-toggle-noise" type="button" onclick="toggleNoiseSuppression()" class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition">
+            <button id="btn-toggle-noise" type="button" onclick="toggleNoiseSuppression()" class="whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition">
               <span>🎙️</span>
               <span id="noise-label">소음억제 ON</span>
             </button>
           </div>
-          <button id="btn-face-flip" type="button" onclick="openFaceToFaceModal()" class="shrink-0 whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F4F6F9] text-[#112740] border border-[#112740]/10 hover:bg-[#E9FBF5] hover:border-[#43D9B1]/50 transition" title="상대방에게 큰 자막 보여주기">
+          <button id="btn-face-flip" type="button" onclick="openFaceToFaceModal()" class="shrink-0 whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-[#F4F6F9] text-[#112740] border border-[#112740]/10 hover:bg-[#E9FBF5] hover:border-[#43D9B1]/50 transition" title="상대방에게 큰 자막 보여주기">
             <span>🔄</span>
             <span>대면 자막</span>
           </button>
@@ -522,6 +526,7 @@
       tgtLang: 'zh',
       enabledLangs: ['ko', 'en', 'zh', 'vi', 'th'],
       tone: 'travel',
+      liveMode: 'business',
       apiKey: '',
       liveModel: 'gemini-4-live',
       liveVoice: 'Aoede',
@@ -631,6 +636,7 @@
           tgtLang: state.tgtLang,
           enabledLangs: state.enabledLangs,
           tone: state.tone,
+          liveMode: state.liveMode,
           apiKey: state.apiKey,
           liveModel: state.liveModel,
           liveVoice: state.liveVoice,
@@ -783,6 +789,26 @@
     }
 
     // ==================== GEMINI LIVE WEBSOCKET SESSION ====================
+    function buildDomainTranslationRules() {
+      const isBiz = state.liveMode !== 'casual';
+      const modeRule = isBiz
+        ? `MODE: BUSINESS & TRADE NEGOTIATION.
+- Use polite, standard, natural local business phrasing (for Chinese trade/factory talks, prefer 稍微有点高 over 难以承受, 质量有保证 over 质量够硬, 单独发货/发货 over 寄过来).
+- Trade/Sourcing STT Disambiguation: Carefully distinguish phonetic confusions in Korean/Chinese speech:
+  * "한 컬러당 / 컬러별 / 색상별" -> 每种颜色 (NEVER confuse with 디자인별/每款)
+  * "디자인별 / 모델별 / 스타일별" -> 每款
+  * "최소주문수량 / MOQ" -> 最低起订量(MOQ)
+  * "단가" -> 单价, "납기" -> 交期, "분리배송 / 선출고" -> 单独发货 / 先单独发货现有产品, "규격" -> 规格, "샘플" -> 样品.`
+        : `MODE: CASUAL & EVERYDAY CONVERSATION.
+- Keep natural warmth, everyday idioms, and friendly humor/jokes without making them overly stiff or formal.`;
+
+      return `${modeRule}
+CORE ACCURACY RULES (STRICT):
+- Preserve the speaker's exact meaning, politeness level, and emotional intensity. NEVER make expressions stronger, harsher, or weaker than the original.
+- Strictly preserve all numbers, quantities, units, prices, colors, sizes/specs, dates, and MOQ/shipping conditions without altering or omitting them.
+- Never guess or fabricate unclear/garbled speech as a confident different term; if a critical trade word or number is genuinely unintelligible, mark it as [확인 필요] rather than substituting a wrong word.`;
+    }
+
     function buildLiveSystemInstruction() {
       const srcName = getLangName(state.srcLang);
       const tgtName = getLangName(state.tgtLang);
@@ -792,10 +818,10 @@
       return `You are TalkShuttle, an ultra-fast real-time face-to-face interpreter.
 Rules:
 1. Automatically detect WHATEVER language is spoken.
-2. If the speaker speaks ${srcName}, IMMEDIATELY speak ONLY the natural, conversational ${tgtName} translation.
-3. If the speaker speaks ANY other language (${tgtName}, English, Japanese, etc.), IMMEDIATELY speak ONLY the natural, conversational ${srcName} translation.
-4. Translate meaning naturally for everyday/travel/light-business conversation—never translate stiffly word-for-word.
-5. NEVER answer questions, add greetings, explain, or comment. Output ONLY the spoken translation as fast as possible.${glossaryLine}`;
+2. If the speaker speaks ${srcName}, IMMEDIATELY speak ONLY the accurate, natural ${tgtName} translation.
+3. If the speaker speaks ANY other language (${tgtName}, English, Japanese, etc.), IMMEDIATELY speak ONLY the accurate, natural ${srcName} translation.
+4. NEVER answer questions, add greetings, explain, or comment. Output ONLY the spoken translation as fast as possible.
+${buildDomainTranslationRules()}${glossaryLine}`;
     }
 
     async function toggleLiveSession() {
@@ -1255,12 +1281,13 @@ Rules:
           : '';
 
         const prompt = `Listen to this short live audio clip and automatically detect WHATEVER language is actually spoken.
-- If the spoken language is ${srcName}: translate naturally into ${tgtName} and tag as ME.
-- If the spoken language is ANY other language (${tgtName}, 영어, 일본어, etc.): translate naturally into ${srcName} and tag as OTHER.
+- If the spoken language is ${srcName}: translate accurately into ${tgtName} and tag as ME.
+- If the spoken language is ANY other language (${tgtName}, 영어, 일본어, etc.): translate accurately into ${srcName} and tag as OTHER.
 - If silence or background noise only: output exactly SILENCE
+${buildDomainTranslationRules()}
 ${glossaryLine}Output strictly 2 plain-text lines ONLY (no JSON, no markdown, no extra text):
-Line 1: ME|<감지된 언어 한국어명>|<exact transcript> OR OTHER|<감지된 언어 한국어명>|<exact transcript>
-Line 2: <natural conversational translation>`;
+Line 1: ME|<감지된 언어 한국어명>|<exact transcript (fix obvious phonetic slips only when clear from trade/conversation context; never fabricate unclear words)> OR OTHER|<감지된 언어 한국어명>|<exact transcript>
+Line 2: <accurate, natural translation preserving exact tone, numbers, colors, units, and trade terms>`;
 
         const model = getSelectedTextModelId();
         const payload = {
@@ -1585,6 +1612,10 @@ Line 2: <natural conversational translation>`;
             <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-xs ${isMe ? 'bg-[#112740] text-white rounded-tr-sm' : 'bg-white text-[#112740] border border-[#43D9B1]/45 border-l-[3px] border-l-[#43D9B1] rounded-tl-sm'}">
               <p class="text-xs ${isMe ? 'text-[#A8EBD8]' : 'text-slate-500'} leading-snug">${escapeHTML(m.original)}</p>
               <p class="text-[15px] font-bold leading-snug mt-1">${highlightKeyEntities(m.translated, isMe)}</p>
+              ${m.backTranslation ? `<div class="mt-2 pt-1.5 border-t ${isMe ? 'border-white/15 text-[#D5F7EC]' : 'border-slate-100 text-slate-600'} text-[11px] leading-relaxed"><span class="font-bold ${isMe ? 'text-[#43D9B1]' : 'text-[#0E8F6D]'}">역번역:</span> ${escapeHTML(m.backTranslation)}</div>` : ''}
+              <div class="mt-1.5 flex items-center justify-end gap-1.5">
+                <button type="button" onclick="runLiveBackTranslation('${escapeHTML(m.id)}')" class="text-[10px] font-bold px-2 py-0.5 rounded-md transition ${isMe ? 'bg-white/12 text-[#A8EBD8] hover:bg-white/20' : 'bg-[#E9FBF5] text-[#0E8F6D] hover:bg-[#43D9B1]/30'}">${m.backLoading ? '확인 중...' : (m.backTranslation ? '역번역 갱신' : '역번역 확인')}</button>
+              </div>
             </div>
           </div>`;
       }).join('');
@@ -1595,6 +1626,44 @@ Line 2: <natural conversational translation>`;
       state.liveMessages = [];
       renderLiveFeed();
       showToast('현재 대화 화면을 비웠습니다');
+    }
+
+    function toggleLiveMode() {
+      state.liveMode = state.liveMode === 'business' ? 'casual' : 'business';
+      saveState();
+      syncLiveControlPills();
+      const modeText = state.liveMode === 'business'
+        ? '비즈니스 모드: 무역·발주 용어, 수량·색상·어조를 정확히 유지합니다'
+        : '일상회화 모드: 자연스러운 구어체와 농담·친근한 뉘앙스를 살립니다';
+      showToast(modeText);
+    }
+
+    async function runLiveBackTranslation(msgId) {
+      const msg = state.liveMessages.find(x => x.id === msgId);
+      if (!msg || !msg.translated || msg.backLoading) return;
+      if (!state.apiKey.trim()) {
+        showToast('역번역 확인을 위해 설정 탭에서 Gemini API 키를 입력해 주세요');
+        return;
+      }
+      msg.backLoading = true;
+      renderLiveFeed();
+      try {
+        const checkLang = getLangName(state.srcLang);
+        const prompt = `다음 번역 문장을 의미를 꾸미거나 보정하지 말고 그대로 ${checkLang}로 정확하게 역번역해 주세요. 원문과 어조·수량·색상·조건 차이가 있으면 그대로 드러나게 직역에 가깝게 번역하고, 역번역 문장 1줄만 출력하세요.\n\n번역문: ${msg.translated}`;
+        const model = getSelectedTextModelId();
+        const res = await fetchGeminiWithEndpointFallback(model, 'generateContent', {
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 200 }
+        }, undefined, false, 12000);
+        const data = await res.json();
+        const backText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        msg.backTranslation = backText || '역번역 결과를 가져오지 못했습니다.';
+      } catch (err) {
+        msg.backTranslation = '역번역 확인 실패: ' + maskApiKeyInText(err?.message || '연결 오류');
+      } finally {
+        msg.backLoading = false;
+        renderLiveFeed();
+      }
     }
 
     function toggleAudioOutput() {
@@ -1614,6 +1683,21 @@ Line 2: <natural conversational translation>`;
     }
 
     function syncLiveControlPills() {
+      const modeBtn = document.getElementById('btn-toggle-live-mode');
+      const modeIcon = document.getElementById('live-mode-icon');
+      const modeLabel = document.getElementById('live-mode-label');
+      if (modeBtn) {
+        if (state.liveMode === 'casual') {
+          modeBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/60 transition';
+          if (modeIcon) modeIcon.textContent = '💬';
+          if (modeLabel) modeLabel.textContent = '일상회화';
+        } else {
+          modeBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#112740] text-white border border-[#112740] transition';
+          if (modeIcon) modeIcon.textContent = '💼';
+          if (modeLabel) modeLabel.textContent = '비즈니스';
+        }
+      }
+
       const audioBtn = document.getElementById('btn-toggle-audio-out');
       const audioIcon = document.getElementById('audio-out-icon');
       const audioLabel = document.getElementById('audio-out-label');
@@ -1630,7 +1714,7 @@ Line 2: <natural conversational translation>`;
       const noiseBtn = document.getElementById('btn-toggle-noise');
       const noiseLabel = document.getElementById('noise-label');
       if (state.noiseSuppressionOn) {
-        noiseBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition';
+        noiseBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition';
         noiseLabel.textContent = '소음억제 ON';
       } else {
         noiseBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 transition';
