@@ -414,16 +414,16 @@
     <!-- Modal: Face-to-Face Live Subtitle (Flip 180° for Opposite Person) -->
     <div id="modal-face" class="hidden absolute inset-0 bg-[#112740] text-white z-40 flex flex-col justify-between p-5">
       <div id="face-top-pane" class="flex-1 flex flex-col justify-center items-center text-center p-4 rounded-2xl bg-white/10 border border-[#43D9B1]/25 flip-180">
-        <span class="text-[11px] font-bold text-[#43D9B1] mb-2">상대방이 보는 화면</span>
-        <p id="face-translated-text" class="text-2xl font-extrabold leading-snug break-words">실시간 통역을 시작하면 번역 문장이 크게 표시됩니다.</p>
+        <span id="face-top-label" class="text-[11px] font-bold text-[#43D9B1] mb-2">상대방 화면 (외국어)</span>
+        <p id="face-translated-text" class="text-2xl font-extrabold leading-snug break-words">실시간 통역을 시작하면 외국어 자막이 크게 표시됩니다.</p>
       </div>
       <div class="py-3 flex items-center justify-between gap-2">
         <button type="button" onclick="toggleLiveSession()" id="btn-face-mic" class="flex-1 py-2.5 rounded-xl bg-[#43D9B1] text-[#112740] text-xs font-extrabold hover:bg-[#5BE3BF] transition">실시간 통역 시작/중지</button>
         <button type="button" onclick="closeFaceToFaceModal()" class="px-4 py-2.5 rounded-xl bg-white/15 text-xs font-bold hover:bg-white/25">닫기</button>
       </div>
       <div class="flex-1 flex flex-col justify-center items-center text-center p-4 rounded-2xl bg-white/5 border border-white/10">
-        <span class="text-[11px] font-bold text-[#A8EBD8] mb-2">내가 보는 화면 (원문 / 상대방 말)</span>
-        <p id="face-original-text" class="text-lg font-bold text-slate-100 leading-snug break-words">대화를 시작해 보세요.</p>
+        <span id="face-bottom-label" class="text-[11px] font-bold text-[#A8EBD8] mb-2">내 화면 (한국어)</span>
+        <p id="face-original-text" class="text-xl font-bold text-slate-100 leading-snug break-words">대화를 시작해 보세요.</p>
       </div>
     </div>
 
@@ -1327,8 +1327,7 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
                   if (!parsedLive.skip) {
                     document.getElementById('live-stream-input').textContent = parsedLive.orig;
                     document.getElementById('live-stream-output').textContent = parsedLive.trans || '번역 중...';
-                    document.getElementById('face-original-text').textContent = parsedLive.orig;
-                    if (parsedLive.trans) document.getElementById('face-translated-text').textContent = parsedLive.trans;
+                    updateFaceToFaceDisplay(parsedLive.orig, parsedLive.trans, parsedLive.dir);
                     document.getElementById('live-latency-pill').textContent = `${Math.round(performance.now() - t0)}ms`;
                   }
                 }
@@ -1353,8 +1352,7 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
             time: formatTimeNow(),
             edited: false
           });
-          document.getElementById('face-original-text').textContent = parsed.orig;
-          document.getElementById('face-translated-text').textContent = parsed.trans || parsed.orig;
+          updateFaceToFaceDisplay(parsed.orig, parsed.trans || parsed.orig, parsed.dir);
           renderLiveFeed();
 
           if (state.audioOutputOn && parsed.trans && window.speechSynthesis) {
@@ -1503,17 +1501,39 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
       if (!isSilent) showToast('실시간 통역을 종료했습니다');
     }
 
+    // Always place My Language (e.g. Korean) at Bottom and Foreign Language at Top (180° flipped for partner)
+    function updateFaceToFaceDisplay(origText, transText, directionHint) {
+      const topEl = document.getElementById('face-translated-text');
+      const botEl = document.getElementById('face-original-text');
+      const topLbl = document.getElementById('face-top-label');
+      const botLbl = document.getElementById('face-bottom-label');
+      if (botLbl) botLbl.textContent = `내 화면 (${getLangName(state.srcLang)})`;
+      if (topLbl) topLbl.textContent = `상대방 화면 (${getLangName(state.tgtLang)} / 외국어)`;
+
+      const orig = String(origText || '').trim();
+      const trans = String(transText || '').trim();
+      const dir = directionHint || detectDirectionFromText(orig || trans);
+      const isMe = dir === 'me';
+
+      // Bottom = Always Korean (srcLang), Top = Always Foreign
+      const bottomText = isMe ? (orig || '듣고 있습니다...') : (trans || '번역 중...');
+      const topText = isMe ? (trans || '번역 중...') : (orig || '듣고 있습니다...');
+      if (botEl) botEl.textContent = bottomText;
+      if (topEl) topEl.textContent = topText;
+    }
+
     function updateStreamingBanner() {
       const box = document.getElementById('live-streaming-box');
       const inEl = document.getElementById('live-stream-input');
       const outEl = document.getElementById('live-stream-output');
-      const hasAny = liveEngine.pendingInputText.trim() || liveEngine.pendingOutputText.trim();
+      const orig = liveEngine.pendingInputText.trim();
+      const trans = liveEngine.pendingOutputText.trim();
+      const hasAny = orig || trans;
       if (hasAny) {
         box.classList.remove('hidden');
-        inEl.textContent = liveEngine.pendingInputText.trim();
-        outEl.textContent = liveEngine.pendingOutputText.trim() || '번역 생성 중...';
-        document.getElementById('face-original-text').textContent = liveEngine.pendingInputText.trim() || '듣고 있습니다...';
-        document.getElementById('face-translated-text').textContent = liveEngine.pendingOutputText.trim() || '번역 중...';
+        inEl.textContent = orig;
+        outEl.textContent = trans || '번역 생성 중...';
+        updateFaceToFaceDisplay(orig, trans, null);
       } else {
         box.classList.add('hidden');
       }
@@ -1573,8 +1593,7 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
         time: formatTimeNow(),
         edited: false
       });
-      document.getElementById('face-original-text').textContent = item.original;
-      document.getElementById('face-translated-text').textContent = item.translated;
+      updateFaceToFaceDisplay(item.original, item.translated, item.direction);
       renderLiveFeed();
       showToast('체험 데모 대화가 추가되었습니다');
     }
@@ -1612,9 +1631,9 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
             <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-xs ${isMe ? 'bg-[#112740] text-white rounded-tr-sm' : 'bg-white text-[#112740] border border-[#43D9B1]/45 border-l-[3px] border-l-[#43D9B1] rounded-tl-sm'}">
               <p class="text-xs ${isMe ? 'text-[#A8EBD8]' : 'text-slate-500'} leading-snug">${escapeHTML(m.original)}</p>
               <p class="text-[15px] font-bold leading-snug mt-1">${highlightKeyEntities(m.translated, isMe)}</p>
-              ${m.backTranslation ? `<div class="mt-2 pt-1.5 border-t ${isMe ? 'border-white/15 text-[#D5F7EC]' : 'border-slate-100 text-slate-600'} text-[11px] leading-relaxed"><span class="font-bold ${isMe ? 'text-[#43D9B1]' : 'text-[#0E8F6D]'}">역번역:</span> ${escapeHTML(m.backTranslation)}</div>` : ''}
+              ${m.backTranslation ? `<div class="mt-2 pt-1.5 border-t ${isMe ? 'border-white/15 text-[#D5F7EC]' : 'border-slate-100 text-slate-600'} text-[11px] leading-relaxed break-words [overflow-wrap:anywhere]"><span class="font-bold ${isMe ? 'text-[#43D9B1]' : 'text-[#0E8F6D]'}">${isMe ? '역번역:' : '원문 직역:'}</span> ${escapeHTML(m.backTranslation)}</div>` : ''}
               <div class="mt-1.5 flex items-center justify-end gap-1.5">
-                <button type="button" onclick="runLiveBackTranslation('${escapeHTML(m.id)}')" class="text-[10px] font-bold px-2 py-0.5 rounded-md transition ${isMe ? 'bg-white/12 text-[#A8EBD8] hover:bg-white/20' : 'bg-[#E9FBF5] text-[#0E8F6D] hover:bg-[#43D9B1]/30'}">${m.backLoading ? '확인 중...' : (m.backTranslation ? '역번역 갱신' : '역번역 확인')}</button>
+                <button type="button" onclick="runLiveBackTranslation('${escapeHTML(m.id)}')" class="text-[10px] font-bold px-2 py-0.5 rounded-md transition ${isMe ? 'bg-white/12 text-[#A8EBD8] hover:bg-white/20' : 'bg-[#E9FBF5] text-[#0E8F6D] hover:bg-[#43D9B1]/30'}">${m.backLoading ? '확인 중...' : (m.backTranslation ? '다시 확인' : (isMe ? '역번역 확인' : '원문 직역'))}</button>
               </div>
             </div>
           </div>`;
@@ -1638,28 +1657,107 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
       showToast(modeText);
     }
 
+    let preferredFastTextModel = null;
+
+    async function fastGenerateTextWithModelFailover(promptText, onChunk, maxTokens = 160, signal = undefined, temperature = 0.1) {
+      const primary = getSelectedTextModelId();
+      const ordered = [preferredFastTextModel, primary, 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].filter(Boolean);
+      const candidates = Array.from(new Set(ordered));
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: promptText }] }],
+        generationConfig: { temperature, maxOutputTokens: maxTokens }
+      };
+
+      let lastErr = null;
+      for (const m of candidates) {
+        if (signal && signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        // 1) Fast SSE streaming (4.5s timeout, 1 attempt so 503/lag switches model immediately)
+        try {
+          const res = await fetchGeminiWithEndpointFallback(m, 'streamGenerateContent', payload, signal, true, 4500, 1);
+          const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+          if (reader) {
+            const decoder = new TextDecoder();
+            let buf = '';
+            let out = '';
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buf += decoder.decode(value, { stream: true });
+              const lines = buf.split('\n');
+              buf = lines.pop() || '';
+              for (const line of lines) {
+                if (!line.startsWith('data:')) continue;
+                const j = line.slice(5).trim();
+                if (!j) continue;
+                try {
+                  const parsed = JSON.parse(j);
+                  const chunk = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                  if (chunk) {
+                    out += chunk;
+                    if (onChunk) onChunk(out.trim());
+                  }
+                } catch (e) {}
+              }
+            }
+            if (out.trim()) {
+              preferredFastTextModel = m;
+              return out.trim();
+            }
+          }
+        } catch (sseErr) {
+          if (sseErr && sseErr.name === 'AbortError') throw sseErr;
+          lastErr = sseErr;
+          const errStr = String(sseErr?.message || '');
+          // On 503/429/404 or timeout, immediately jump to next healthy model instead of stalling
+          if (/503|429|404|overload|busy|abort|timeout/i.test(errStr)) continue;
+        }
+
+        // 2) Fast non-SSE fallback on same model (only if SSE stream reader itself failed)
+        try {
+          const res2 = await fetchGeminiWithEndpointFallback(m, 'generateContent', payload, signal, false, 5000, 1);
+          const data2 = await res2.json();
+          const txt = (data2.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+          if (txt) {
+            preferredFastTextModel = m;
+            if (onChunk) onChunk(txt);
+            return txt;
+          }
+        } catch (err2) {
+          if (err2 && err2.name === 'AbortError') throw err2;
+          lastErr = err2;
+        }
+      }
+      throw lastErr || new Error('응답을 받지 못했습니다');
+    }
+
     async function runLiveBackTranslation(msgId) {
       const msg = state.liveMessages.find(x => x.id === msgId);
-      if (!msg || !msg.translated || msg.backLoading) return;
+      if (!msg || msg.backLoading) return;
       if (!state.apiKey.trim()) {
         showToast('역번역 확인을 위해 설정 탭에서 Gemini API 키를 입력해 주세요');
         return;
       }
+      // Verify the FOREIGN text back into Korean (srcLang):
+      // - If I spoke Korean (direction === 'me'), verify msg.translated (foreign) -> Korean
+      // - If partner spoke foreign (direction === 'other'), verify msg.original (foreign) -> Korean literal
+      const isMe = msg.direction === 'me';
+      const targetForeignText = isMe ? msg.translated : msg.original;
+      if (!targetForeignText) return;
+
       msg.backLoading = true;
+      msg.backTranslation = '확인 중...';
       renderLiveFeed();
       try {
         const checkLang = getLangName(state.srcLang);
-        const prompt = `다음 번역 문장을 의미를 꾸미거나 보정하지 말고 그대로 ${checkLang}로 정확하게 역번역해 주세요. 원문과 어조·수량·색상·조건 차이가 있으면 그대로 드러나게 직역에 가깝게 번역하고, 역번역 문장 1줄만 출력하세요.\n\n번역문: ${msg.translated}`;
-        const model = getSelectedTextModelId();
-        const res = await fetchGeminiWithEndpointFallback(model, 'generateContent', {
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 200 }
-        }, undefined, false, 12000);
-        const data = await res.json();
-        const backText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        const prompt = `Translate literally into ${checkLang} (1 line only, no explanation, preserve exact tone/numbers/colors/units): ${targetForeignText}`;
+        const backText = await fastGenerateTextWithModelFailover(prompt, (partial) => {
+          msg.backTranslation = partial;
+          renderLiveFeed();
+        }, 120);
         msg.backTranslation = backText || '역번역 결과를 가져오지 못했습니다.';
       } catch (err) {
-        msg.backTranslation = '역번역 확인 실패: ' + maskApiKeyInText(err?.message || '연결 오류');
+        const shortErr = maskApiKeyInText(err?.message || '연결 오류').slice(0, 90);
+        msg.backTranslation = `일시적 지연(${shortErr}) — 잠시 후 다시 눌러주세요.`;
       } finally {
         msg.backLoading = false;
         renderLiveFeed();
@@ -1747,7 +1845,7 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
       return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${action}${sseQuery}`;
     }
 
-    async function fetchGeminiWithEndpointFallback(model, action, payload, signal, isSse = false, timeoutMs = 12000) {
+    async function fetchGeminiWithEndpointFallback(model, action, payload, signal, isSse = false, timeoutMs = 12000, maxAttempts = 2) {
       const cleanKey = sanitizeApiKey(state.apiKey);
       if (!cleanKey || !/^[\x21-\x7E]+$/.test(cleanKey)) {
         throw new Error('유효한 영문/숫자 API 키가 아닙니다. 설정에서 키를 다시 붙여넣어 주세요.');
@@ -1772,7 +1870,7 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
             },
             signal,
             body: JSON.stringify(payload)
-          }, timeoutMs);
+          }, timeoutMs, maxAttempts);
           if (res.ok) {
             preferredEndpointMode = mode;
             return res;
@@ -1788,15 +1886,18 @@ Line 2: <accurate, natural translation preserving exact tone, numbers, colors, u
           }
         } catch (err) {
           if (signal && signal.aborted) throw err;
-          modeErrors.push(`[${label}] ${maskApiKeyInText(err?.message || '네트워크 연결 실패')}`);
+          const errMsg = maskApiKeyInText(err?.message || '네트워크 연결 실패');
+          modeErrors.push(`[${label}] ${errMsg}`);
+          // Do not waste time falling over to Vertex AI on transient 503/429 overload from AI Studio
+          if (/HTTP (503|429)/i.test(errMsg)) break;
         }
       }
       throw new Error(modeErrors.join(' / '));
     }
 
-    async function fetchWithRetry(url, options, timeoutMs = 10000) {
+    async function fetchWithRetry(url, options, timeoutMs = 10000, maxAttempts = 2) {
       let lastErr;
-      for (let attempt = 0; attempt < 2; attempt++) {
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
         const timerCtrl = new AbortController();
         const tid = setTimeout(() => timerCtrl.abort(), timeoutMs);
         const signals = options.signal ? [options.signal, timerCtrl.signal] : [timerCtrl.signal];
@@ -1929,59 +2030,19 @@ Line 1: Natural ${tgtName} translation
 Line 2: ${needHangulPron ? 'Korean Hangul phonetic pronunciation (if Chinese, include Hangul + Pinyin separated by ·)' : 'Leave blank'}
 Text: ${input}`;
 
-      const model = getSelectedTextModelId();
-      const payload = {
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.25,
-          maxOutputTokens: state.fastMode ? 180 : 320
-        }
-      };
-
       document.getElementById('text-result-main').textContent = '번역 중...';
       document.getElementById('text-result-pron').textContent = '';
 
       try {
-        let fullText = '';
-        try {
-          const res = await fetchGeminiWithEndpointFallback(model, 'streamGenerateContent', payload, textAbortController.signal, true, 12000);
-          const reader = res.body && res.body.getReader ? res.body.getReader() : null;
-          if (!reader) throw new Error('no stream reader');
-          const decoder = new TextDecoder();
-          let buffer = '';
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-            for (const line of lines) {
-              if (!line.startsWith('data:')) continue;
-              const jsonStr = line.slice(5).trim();
-              if (!jsonStr) continue;
-              try {
-                const parsed = JSON.parse(jsonStr);
-                const chunk = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                if (chunk) {
-                  fullText += chunk;
-                  const outLines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
-                  state.currentTextResult = { src: input, main: outLines[0] || '', pron: outLines[1] || '' };
-                  renderTextResult(`${Math.round(performance.now() - t0)}ms`);
-                }
-              } catch (e) {}
-            }
-          }
-          if (!fullText.trim()) throw new Error('empty sse response');
-        } catch (sseErr) {
-          if (sseErr.name === 'AbortError') throw sseErr;
-          // Fallback to standard non-streaming generateContent
-          const res2 = await fetchGeminiWithEndpointFallback(model, 'generateContent', payload, textAbortController.signal, false, 12000);
-          const data2 = await res2.json();
-          fullText = data2.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const outLines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
-          state.currentTextResult = { src: input, main: outLines[0] || '(응답 없음)', pron: outLines[1] || '' };
+        const maxTok = state.fastMode ? 160 : 280;
+        const fullText = await fastGenerateTextWithModelFailover(prompt, (partial) => {
+          const outLines = partial.split('\n').map(l => l.trim()).filter(Boolean);
+          state.currentTextResult = { src: input, main: outLines[0] || '', pron: outLines[1] || '' };
           renderTextResult(`${Math.round(performance.now() - t0)}ms`);
-        }
+        }, maxTok, textAbortController.signal, 0.2);
+        const outLines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+        state.currentTextResult = { src: input, main: outLines[0] || '(응답 없음)', pron: outLines[1] || '' };
+        renderTextResult(`${Math.round(performance.now() - t0)}ms`);
       } catch (err) {
         if (err.name === 'AbortError') return;
         const msg = maskApiKeyInText(err?.message || '연결 실패');
@@ -2010,13 +2071,13 @@ Text: ${input}`;
       box.classList.remove('hidden');
       box.textContent = '역번역 확인 중...';
       try {
-        const res = await callGeminiJSON(
-          `Translate this ${getLangName(state.tgtLang)} sentence back into ${getLangName(state.srcLang)} faithfully so the user can verify nuance. Return JSON {"back": "..."}.\nSentence: ${state.currentTextResult.main}`,
-          150
-        );
-        box.innerHTML = `<strong class="text-slate-700">역번역:</strong> ${escapeHTML(res.back || '')}`;
+        const backPrompt = `Translate literally into ${getLangName(state.srcLang)} (1 line only, no explanation, preserve exact tone/numbers): ${state.currentTextResult.main}`;
+        const back = await fastGenerateTextWithModelFailover(backPrompt, (partial) => {
+          box.innerHTML = `<strong class="text-[#112740]">역번역:</strong> ${escapeHTML(partial)}`;
+        }, 120, undefined, 0.0);
+        box.innerHTML = `<strong class="text-[#112740]">역번역:</strong> ${escapeHTML(back || '')}`;
       } catch (e) {
-        box.textContent = '역번역 확인에 실패했습니다.';
+        box.textContent = '역번역 확인에 실패했습니다. 잠시 후 다시 눌러주세요.';
       }
     }
 
@@ -2420,6 +2481,7 @@ Conversation:\n${transcript}`,
 
     function setTextModelTier(tier) {
       state.textModelTier = tier;
+      preferredFastTextModel = null;
       saveState();
       document.querySelectorAll('.tier-btn').forEach(btn => {
         const active = btn.dataset.tier === tier;
@@ -2620,7 +2682,18 @@ Conversation:\n${transcript}`,
     }
     function closeBigCard() { document.getElementById('modal-big-card').classList.add('hidden'); }
 
-    function openFaceToFaceModal() { document.getElementById('modal-face').classList.remove('hidden'); }
+    function openFaceToFaceModal() {
+      document.getElementById('modal-face').classList.remove('hidden');
+      if (state.liveMessages.length) {
+        const last = state.liveMessages[state.liveMessages.length - 1];
+        updateFaceToFaceDisplay(last.original, last.translated, last.direction);
+      } else {
+        const botLbl = document.getElementById('face-bottom-label');
+        const topLbl = document.getElementById('face-top-label');
+        if (botLbl) botLbl.textContent = `내 화면 (${getLangName(state.srcLang)})`;
+        if (topLbl) topLbl.textContent = `상대방 화면 (${getLangName(state.tgtLang)} / 외국어)`;
+      }
+    }
     function closeFaceToFaceModal() { document.getElementById('modal-face').classList.add('hidden'); }
 
     function openApiHelpModal() { document.getElementById('modal-api-help').classList.remove('hidden'); }
