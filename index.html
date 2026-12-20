@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TalkShuttle — 실시간 양방향 AI 통역기</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20500%22%3E%3Crect%20width%3D%22500%22%20height%3D%22500%22%20rx%3D%22112%22%20fill%3D%22%23112740%22%2F%3E%3Cg%20transform%3D%22translate%2832%2C%20118%29%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M%20276.50%2027.25%20C%20274.00%2025.33%2C%20270.58%2023.42%2C%20268.50%2022.25%20C%20266.57%2021.17%2C%20265.83%2020.92%2C%20264.00%2020.25%20C%20262.17%2019.58%2C%20259.79%2018.79%2C%20257.50%2018.25%20C%20255.21%2017.71%2C%20253.56%2017.04%2C%20250.25%2017.00%20L%20143.25%2016.75%20C%20140.54%2016.76%2C%20139.58%2016.88%2C%20137.25%2017.25%20C%20134.92%2017.62%2C%20132.62%2017.83%2C%20129.25%2019.00%20C%20125.88%2020.17%2C%20119.79%2022.92%2C%20117.00%2024.25%20C%20114.86%2025.27%2C%20114.25%2025.71%2C%20112.50%2027.00%20C%20110.75%2028.29%2C%20108.92%2029.62%2C%20106.50%2032.00%20C%20104.08%2034.38%2C%20100.21%2038.50%2C%2098.00%2041.25%20C%2095.79%2044.00%2C%2095.08%2045.25%2C%2093.25%2048.50%20C%2091.42%2051.75%2C%2088.92%2057.83%2C%2087.00%2060.75%20C%2085.17%2063.54%2C%2084.70%2064.43%2C%2081.75%2066.00%20L%2018.25%2097.25%20C%2017.39%2097.69%2C%2017.21%2098.29%2C%2017.00%2099.00%20C%2016.79%2099.71%2C%2017.00%20101.50%2C%2017.00%20101.50%20C%2017.00%20101.50%2C%2018.05%20102.87%2C%2019.25%20103.50%20C%2022.21%20105.04%2C%2027.87%20107.29%2C%2034.75%20110.75%20L%2079.50%20133.75%20C%2081.59%20134.94%2C%2082.04%20136.71%2C%2082.75%20138.00%20C%2083.46%20139.29%2C%2083.70%20139.86%2C%2083.75%20141.50%20C%2083.88%20145.58%2C%2083.25%20157.08%2C%2083.50%20162.50%20C%2083.74%20167.73%2C%2084.29%20170.21%2C%2085.25%20174.00%20C%2086.21%20177.79%2C%2087.58%20181.71%2C%2089.25%20185.25%20C%2090.92%20188.79%2C%2093.58%20192.83%2C%2095.25%20195.25%20C%2096.79%20197.48%2C%2097.62%20198.17%2C%2099.25%20199.75%20C%20100.88%20201.33%2C%20102.15%20202.84%2C%20105.00%20204.75%20C%20107.92%20206.71%2C%20113.92%20210.04%2C%20116.75%20211.50%20C%20119.00%20212.66%2C%20119.67%20212.83%2C%20122.00%20213.50%20C%20124.33%20214.17%2C%20127.38%20215.08%2C%20130.75%20215.50%20C%20134.12%20215.92%2C%20142.25%20216.00%2C%20142.25%20216.00%20L%20143.25%20214.75%20C%20143.25%20214.75%2C%20142.67%20206.25%2C%20142.75%20202.75%20C%20142.83%20199.25%2C%20143.25%20196.62%2C%20143.75%20193.75%20C%20144.25%20190.88%2C%20144.92%20188.25%2C%20145.75%20185.50%20C%20146.58%20182.75%2C%20147.58%20179.96%2C%20148.75%20177.25%20C%20149.92%20174.54%2C%20151.12%20171.96%2C%20152.75%20169.25%20C%20154.38%20166.54%2C%20156.00%20164.00%2C%20158.50%20161.00%20C%20161.00%20158.00%2C%20165.46%20153.46%2C%20167.75%20151.25%20C%20169.60%20149.47%2C%20170.08%20149.11%2C%20172.25%20147.75%20C%20175.04%20146.00%2C%20181.17%20142.42%2C%20184.50%20140.75%20C%20187.83%20139.08%2C%20189.62%20138.58%2C%20192.25%20137.75%20C%20194.88%20136.92%2C%20197.75%20136.21%2C%20200.25%20135.75%20C%20202.75%20135.29%2C%20204.08%20135.05%2C%20207.25%20135.00%20L%20246.50%20135.00%20C%20249.21%20134.97%2C%20250.12%20134.92%2C%20252.50%20134.50%20C%20254.88%20134.08%2C%20258.17%20133.33%2C%20260.75%20132.50%20C%20263.33%20131.67%2C%20265.46%20130.83%2C%20268.00%20129.50%20C%20270.54%20128.17%2C%20273.71%20126.21%2C%20276.00%20124.50%20C%20278.29%20122.79%2C%20279.83%20121.29%2C%20281.75%20119.25%20C%20283.67%20117.21%2C%20285.88%20114.50%2C%20287.50%20112.25%20C%20289.12%20110.00%2C%20290.46%20107.67%2C%20291.50%20105.75%20C%20292.54%20103.83%2C%20292.96%20103.09%2C%20293.75%20100.75%20C%20294.75%2097.79%2C%20296.71%2091.62%2C%20297.50%2088.00%20C%20298.29%2084.38%2C%20298.42%2082.50%2C%20298.50%2079.00%20C%20298.58%2075.50%2C%20298.50%2070.92%2C%20298.00%2067.00%20C%20297.50%2063.08%2C%20296.71%2059.33%2C%20295.50%2055.50%20C%20294.29%2051.67%2C%20292.75%2047.62%2C%20290.75%2044.00%20C%20288.75%2040.38%2C%20285.88%2036.54%2C%20283.50%2033.75%20C%20281.12%2030.96%2C%20279.00%2029.17%2C%20276.50%2027.25%20Z%22%2F%3E%3Cpath%20fill%3D%22%2343D9B1%22%20fill-rule%3D%22evenodd%22%20d%3D%22M%20427.25%20185.50%20C%20427.25%20185.50%2C%20426.45%20183.88%2C%20425.25%20183.25%20L%20380.25%20160.75%20C%20378.53%20159.86%2C%20377.67%20159.33%2C%20376.75%20158.25%20C%20375.83%20157.17%2C%20374.86%20156.26%2C%20374.75%20154.25%20L%20374.75%20122.50%20C%20374.66%20119.10%2C%20374.58%20118.25%2C%20373.75%20115.00%20C%20372.92%20111.75%2C%20371.08%20106.25%2C%20369.75%20103.00%20C%20368.42%2099.75%2C%20366.92%2097.46%2C%20365.75%2095.50%20C%20364.58%2093.54%2C%20364.29%2093.02%2C%20362.75%2091.25%20C%20361.08%2089.33%2C%20358.00%2086.04%2C%20355.75%2084.00%20C%20353.50%2081.96%2C%20351.21%2080.33%2C%20349.25%2079.00%20C%20347.29%2077.67%2C%20346.51%2077.04%2C%20344.00%2076.00%20C%20341.29%2074.88%2C%20335.83%2073.04%2C%20333.00%2072.25%20C%20330.36%2071.51%2C%20329.21%2071.46%2C%20327.00%2071.25%20C%20324.79%2071.04%2C%20319.75%2071.00%2C%20319.75%2071.00%20C%20319.75%2071.00%2C%20318.78%2071.84%2C%20318.75%2072.75%20C%20318.71%2073.92%2C%20319.50%2075.61%2C%20319.50%2078.00%20C%20319.50%2081.08%2C%20319.21%2087.42%2C%20318.75%2091.25%20C%20318.29%2095.08%2C%20317.54%2097.92%2C%20316.75%20101.00%20C%20315.96%20104.08%2C%20315.17%20106.83%2C%20314.00%20109.75%20C%20312.83%20112.67%2C%20311.12%20115.96%2C%20309.75%20118.50%20C%20308.38%20121.04%2C%20307.38%20122.67%2C%20305.75%20125.00%20C%20304.12%20127.33%2C%20301.88%20130.33%2C%20300.00%20132.50%20C%20298.12%20134.67%2C%20297.20%20135.77%2C%20294.50%20138.00%20C%20291.62%20140.38%2C%20286.08%20144.62%2C%20282.75%20146.75%20C%20279.42%20148.88%2C%20277.42%20149.58%2C%20274.50%20150.75%20C%20271.58%20151.92%2C%20268.96%20152.96%2C%20265.25%20153.75%20C%20261.54%20154.54%2C%20258.15%20155.33%2C%20252.25%20155.50%20L%20214.00%20155.25%20C%20210.38%20155.29%2C%20209.04%20155.38%2C%20206.00%20156.00%20C%20202.96%20156.62%2C%20198.83%20157.79%2C%20195.75%20159.00%20C%20192.67%20160.21%2C%20189.75%20161.92%2C%20187.50%20163.25%20C%20185.25%20164.58%2C%20184.17%20165.33%2C%20182.25%20167.00%20C%20180.33%20168.67%2C%20177.67%20171.33%2C%20176.00%20173.25%20C%20174.33%20175.17%2C%20173.58%20176.33%2C%20172.25%20178.50%20C%20170.92%20180.67%2C%20169.38%20182.83%2C%20168.00%20186.25%20C%20166.62%20189.67%2C%20164.79%20194.46%2C%20164.00%20199.00%20C%20163.21%20203.54%2C%20163.21%20209.92%2C%20163.25%20213.50%20C%20163.29%20216.68%2C%20163.62%20217.71%2C%20164.25%20220.50%20C%20164.88%20223.29%2C%20166.04%20227.58%2C%20167.00%20230.25%20C%20167.96%20232.92%2C%20168.58%20234.08%2C%20170.00%20236.50%20C%20171.42%20238.92%2C%20173.88%20242.62%2C%20175.50%20244.75%20C%20177.12%20246.88%2C%20177.92%20247.58%2C%20179.75%20249.25%20C%20181.58%20250.92%2C%20184.17%20253.17%2C%20186.50%20254.75%20C%20188.83%20256.33%2C%20191.62%20257.75%2C%20193.75%20258.75%20C%20195.88%20259.75%2C%20197.12%20260.12%2C%20199.25%20260.75%20C%20201.38%20261.38%2C%20204.38%20262.12%2C%20206.50%20262.50%20C%20208.62%20262.88%2C%20209.51%20262.99%2C%20212.00%20263.00%20L%20320.00%20263.00%20C%20322.49%20262.99%2C%20323.42%20262.88%2C%20325.50%20262.50%20C%20327.58%20262.12%2C%20329.96%20261.54%2C%20332.50%20260.75%20C%20335.04%20259.96%2C%20338.38%20258.79%2C%20340.75%20257.75%20C%20343.12%20256.71%2C%20344.50%20256.00%2C%20346.75%20254.50%20C%20349.00%20253.00%2C%20352.21%20250.50%2C%20354.25%20248.75%20C%20356.29%20247.00%2C%20357.25%20246.08%2C%20359.00%20244.00%20C%20360.75%20241.92%2C%20362.96%20239.17%2C%20364.75%20236.25%20C%20366.54%20233.33%2C%20368.25%20230.00%2C%20369.75%20226.50%20C%20371.25%20223.00%2C%20372.58%20217.71%2C%20373.75%20215.25%20C%20374.64%20213.38%2C%20374.90%20212.68%2C%20376.75%20211.75%20L%20425.00%20189.50%20C%20426.08%20188.98%2C%20427.00%20187.75%2C%20427.00%20187.75%20L%20427.25%20185.50%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    :root {
+      --ts-navy: #112740;
+      --ts-navy-soft: #1B3B5E;
+      --ts-mint: #43D9B1;
+      --ts-mint-deep: #0E8F6D;
+      --ts-mint-tint: #E9FBF5;
+      --ts-canvas: #FBF9F8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #FBF9F8 0%, #EDF2F6 60%, #E6EFF0 100%);
+      color: var(--ts-navy);
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.55; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .mic-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(225, 29, 72, 0.35);
+      animation: pulse-ring 1.35s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      pointer-events: none;
+    }
+    .ts-brand-shadow {
+      box-shadow: 0 24px 60px -16px rgba(17, 39, 64, 0.18), 0 4px 16px -4px rgba(17, 39, 64, 0.08);
+    }
+    .flip-180 { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4 text-[#112740]">
+
+  <!-- App Shell -->
+  <div id="app-shell" class="w-full sm:max-w-[430px] h-[100dvh] sm:h-[min(820px,calc(100dvh-2rem))] bg-[#FBF9F8] sm:rounded-[32px] ts-brand-shadow sm:border sm:border-[#112740]/10 flex flex-col overflow-hidden relative">
+
+    <!-- Top Header -->
+    <header class="shrink-0 px-4 pt-3.5 pb-2.5 bg-white border-b border-[#112740]/8 z-20">
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#112740] flex items-center justify-center shadow-sm ring-1 ring-[#112740]/10">
+            <svg class="w-6 h-6" viewBox="5 5 435 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M 276.50 27.25 C 274.00 25.33, 270.58 23.42, 268.50 22.25 C 266.57 21.17, 265.83 20.92, 264.00 20.25 C 262.17 19.58, 259.79 18.79, 257.50 18.25 C 255.21 17.71, 253.56 17.04, 250.25 17.00 L 143.25 16.75 C 140.54 16.76, 139.58 16.88, 137.25 17.25 C 134.92 17.62, 132.62 17.83, 129.25 19.00 C 125.88 20.17, 119.79 22.92, 117.00 24.25 C 114.86 25.27, 114.25 25.71, 112.50 27.00 C 110.75 28.29, 108.92 29.62, 106.50 32.00 C 104.08 34.38, 100.21 38.50, 98.00 41.25 C 95.79 44.00, 95.08 45.25, 93.25 48.50 C 91.42 51.75, 88.92 57.83, 87.00 60.75 C 85.17 63.54, 84.70 64.43, 81.75 66.00 L 18.25 97.25 C 17.39 97.69, 17.21 98.29, 17.00 99.00 C 16.79 99.71, 17.00 101.50, 17.00 101.50 C 17.00 101.50, 18.05 102.87, 19.25 103.50 C 22.21 105.04, 27.87 107.29, 34.75 110.75 L 79.50 133.75 C 81.59 134.94, 82.04 136.71, 82.75 138.00 C 83.46 139.29, 83.70 139.86, 83.75 141.50 C 83.88 145.58, 83.25 157.08, 83.50 162.50 C 83.74 167.73, 84.29 170.21, 85.25 174.00 C 86.21 177.79, 87.58 181.71, 89.25 185.25 C 90.92 188.79, 93.58 192.83, 95.25 195.25 C 96.79 197.48, 97.62 198.17, 99.25 199.75 C 100.88 201.33, 102.15 202.84, 105.00 204.75 C 107.92 206.71, 113.92 210.04, 116.75 211.50 C 119.00 212.66, 119.67 212.83, 122.00 213.50 C 124.33 214.17, 127.38 215.08, 130.75 215.50 C 134.12 215.92, 142.25 216.00, 142.25 216.00 L 143.25 214.75 C 143.25 214.75, 142.67 206.25, 142.75 202.75 C 142.83 199.25, 143.25 196.62, 143.75 193.75 C 144.25 190.88, 144.92 188.25, 145.75 185.50 C 146.58 182.75, 147.58 179.96, 148.75 177.25 C 149.92 174.54, 151.12 171.96, 152.75 169.25 C 154.38 166.54, 156.00 164.00, 158.50 161.00 C 161.00 158.00, 165.46 153.46, 167.75 151.25 C 169.60 149.47, 170.08 149.11, 172.25 147.75 C 175.04 146.00, 181.17 142.42, 184.50 140.75 C 187.83 139.08, 189.62 138.58, 192.25 137.75 C 194.88 136.92, 197.75 136.21, 200.25 135.75 C 202.75 135.29, 204.08 135.05, 207.25 135.00 L 246.50 135.00 C 249.21 134.97, 250.12 134.92, 252.50 134.50 C 254.88 134.08, 258.17 133.33, 260.75 132.50 C 263.33 131.67, 265.46 130.83, 268.00 129.50 C 270.54 128.17, 273.71 126.21, 276.00 124.50 C 278.29 122.79, 279.83 121.29, 281.75 119.25 C 283.67 117.21, 285.88 114.50, 287.50 112.25 C 289.12 110.00, 290.46 107.67, 291.50 105.75 C 292.54 103.83, 292.96 103.09, 293.75 100.75 C 294.75 97.79, 296.71 91.62, 297.50 88.00 C 298.29 84.38, 298.42 82.50, 298.50 79.00 C 298.58 75.50, 298.50 70.92, 298.00 67.00 C 297.50 63.08, 296.71 59.33, 295.50 55.50 C 294.29 51.67, 292.75 47.62, 290.75 44.00 C 288.75 40.38, 285.88 36.54, 283.50 33.75 C 281.12 30.96, 279.00 29.17, 276.50 27.25 Z"/><path fill="#43D9B1" fill-rule="evenodd" d="M 427.25 185.50 C 427.25 185.50, 426.45 183.88, 425.25 183.25 L 380.25 160.75 C 378.53 159.86, 377.67 159.33, 376.75 158.25 C 375.83 157.17, 374.86 156.26, 374.75 154.25 L 374.75 122.50 C 374.66 119.10, 374.58 118.25, 373.75 115.00 C 372.92 111.75, 371.08 106.25, 369.75 103.00 C 368.42 99.75, 366.92 97.46, 365.75 95.50 C 364.58 93.54, 364.29 93.02, 362.75 91.25 C 361.08 89.33, 358.00 86.04, 355.75 84.00 C 353.50 81.96, 351.21 80.33, 349.25 79.00 C 347.29 77.67, 346.51 77.04, 344.00 76.00 C 341.29 74.88, 335.83 73.04, 333.00 72.25 C 330.36 71.51, 329.21 71.46, 327.00 71.25 C 324.79 71.04, 319.75 71.00, 319.75 71.00 C 319.75 71.00, 318.78 71.84, 318.75 72.75 C 318.71 73.92, 319.50 75.61, 319.50 78.00 C 319.50 81.08, 319.21 87.42, 318.75 91.25 C 318.29 95.08, 317.54 97.92, 316.75 101.00 C 315.96 104.08, 315.17 106.83, 314.00 109.75 C 312.83 112.67, 311.12 115.96, 309.75 118.50 C 308.38 121.04, 307.38 122.67, 305.75 125.00 C 304.12 127.33, 301.88 130.33, 300.00 132.50 C 298.12 134.67, 297.20 135.77, 294.50 138.00 C 291.62 140.38, 286.08 144.62, 282.75 146.75 C 279.42 148.88, 277.42 149.58, 274.50 150.75 C 271.58 151.92, 268.96 152.96, 265.25 153.75 C 261.54 154.54, 258.15 155.33, 252.25 155.50 L 214.00 155.25 C 210.38 155.29, 209.04 155.38, 206.00 156.00 C 202.96 156.62, 198.83 157.79, 195.75 159.00 C 192.67 160.21, 189.75 161.92, 187.50 163.25 C 185.25 164.58, 184.17 165.33, 182.25 167.00 C 180.33 168.67, 177.67 171.33, 176.00 173.25 C 174.33 175.17, 173.58 176.33, 172.25 178.50 C 170.92 180.67, 169.38 182.83, 168.00 186.25 C 166.62 189.67, 164.79 194.46, 164.00 199.00 C 163.21 203.54, 163.21 209.92, 163.25 213.50 C 163.29 216.68, 163.62 217.71, 164.25 220.50 C 164.88 223.29, 166.04 227.58, 167.00 230.25 C 167.96 232.92, 168.58 234.08, 170.00 236.50 C 171.42 238.92, 173.88 242.62, 175.50 244.75 C 177.12 246.88, 177.92 247.58, 179.75 249.25 C 181.58 250.92, 184.17 253.17, 186.50 254.75 C 188.83 256.33, 191.62 257.75, 193.75 258.75 C 195.88 259.75, 197.12 260.12, 199.25 260.75 C 201.38 261.38, 204.38 262.12, 206.50 262.50 C 208.62 262.88, 209.51 262.99, 212.00 263.00 L 320.00 263.00 C 322.49 262.99, 323.42 262.88, 325.50 262.50 C 327.58 262.12, 329.96 261.54, 332.50 260.75 C 335.04 259.96, 338.38 258.79, 340.75 257.75 C 343.12 256.71, 344.50 256.00, 346.75 254.50 C 349.00 253.00, 352.21 250.50, 354.25 248.75 C 356.29 247.00, 357.25 246.08, 359.00 244.00 C 360.75 241.92, 362.96 239.17, 364.75 236.25 C 366.54 233.33, 368.25 230.00, 369.75 226.50 C 371.25 223.00, 372.58 217.71, 373.75 215.25 C 374.64 213.38, 374.90 212.68, 376.75 211.75 L 425.00 189.50 C 426.08 188.98, 427.00 187.75, 427.00 187.75 L 427.25 185.50 Z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[16px] font-extrabold tracking-tight text-[#112740] leading-none">TalkShuttle</h1>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50">Live</span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-tight mt-0.5">실시간 양방향 음성 통역</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-live-badge" type="button" onclick="switchTab('settings')" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F4F6F9] text-[#112740]/80 border border-[#112740]/10 hover:bg-[#E9FBF5] hover:border-[#43D9B1]/50 transition">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="status-text">API 키 필요</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Language Selector Bar -->
+      <div class="flex items-center gap-1.5 bg-[#F4F6F9] p-1 rounded-2xl border border-[#112740]/10">
+        <select id="select-src-lang" aria-label="내 언어" onchange="onLangChange()" class="flex-1 bg-white text-[#112740] font-bold text-xs py-2 px-2.5 rounded-xl border border-[#112740]/12 focus:outline-none focus:ring-2 focus:ring-[#43D9B1]">
+        </select>
+        <button id="btn-swap-lang" type="button" onclick="swapLanguages()" aria-label="언어 맞바꾸기" class="shrink-0 w-8 h-8 rounded-xl bg-white border border-[#112740]/12 flex items-center justify-center text-[#112740] hover:bg-[#E9FBF5] hover:text-[#0E8F6D] hover:border-[#43D9B1] active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </button>
+        <select id="select-tgt-lang" aria-label="상대방 언어" onchange="onLangChange()" class="flex-1 bg-white text-[#0E8F6D] font-bold text-xs py-2 px-2.5 rounded-xl border border-[#43D9B1]/60 focus:outline-none focus:ring-2 focus:ring-[#43D9B1]">
+        </select>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-h-0 overflow-hidden relative bg-[#FBF9F8]">
+
+      <!-- ==================== TAB 1: LIVE VOICE ==================== -->
+      <section id="tab-live" class="h-full flex flex-col">
+
+        <!-- Live Controls Strip (Real software-capable controls only) -->
+        <div class="shrink-0 px-3 py-2 bg-white/90 border-b border-[#112740]/8 flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button id="btn-toggle-audio-out" type="button" onclick="toggleAudioOutput()" class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#112740]/8 text-[#112740] border border-[#112740]/15 transition">
+              <span id="audio-out-icon">🔊</span>
+              <span id="audio-out-label">음성 출력</span>
+            </button>
+            <button id="btn-toggle-noise" type="button" onclick="toggleNoiseSuppression()" class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition">
+              <span>🎙️</span>
+              <span id="noise-label">소음억제 ON</span>
+            </button>
+          </div>
+          <button id="btn-face-flip" type="button" onclick="openFaceToFaceModal()" class="shrink-0 whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F4F6F9] text-[#112740] border border-[#112740]/10 hover:bg-[#E9FBF5] hover:border-[#43D9B1]/50 transition" title="상대방에게 큰 자막 보여주기">
+            <span>🔄</span>
+            <span>대면 자막</span>
+          </button>
+        </div>
+
+        <!-- Inline Error Diagnostic Banner -->
+        <div id="live-error-banner" class="hidden shrink-0 mx-3.5 mt-2.5 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <p id="live-error-title" class="font-extrabold text-rose-700"></p>
+            <button type="button" onclick="hideLiveError()" class="shrink-0 text-rose-400 hover:text-rose-700 font-bold">✕</button>
+          </div>
+          <p id="live-error-detail" class="text-[11px] text-rose-700/90 leading-relaxed break-words [overflow-wrap:anywhere]"></p>
+        </div>
+
+        <!-- Live Streaming Subtitle Banner (Shows active turn in real time) -->
+        <div id="live-streaming-box" class="hidden shrink-0 mx-3.5 mt-2.5 p-3.5 rounded-2xl bg-gradient-to-br from-[#112740] to-[#1B3B5E] text-white shadow-md border border-[#43D9B1]/30">
+          <div class="flex items-center justify-between text-[11px] text-[#A8EBD8] mb-1">
+            <span id="live-stream-badge" class="font-semibold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#43D9B1] animate-pulse"></span>
+              실시간 통역 중
+            </span>
+            <span id="live-latency-pill" class="text-[10px] bg-[#43D9B1]/15 text-[#7AE8CA] border border-[#43D9B1]/30 px-2 py-0.5 rounded-full">WebSocket PCM</span>
+          </div>
+          <p id="live-stream-input" class="text-xs text-[#A8EBD8]/90 min-h-[16px] leading-snug"></p>
+          <p id="live-stream-output" class="text-[15px] font-bold text-white mt-1 min-h-[22px] leading-snug"></p>
+        </div>
+
+        <!-- Conversation Feed -->
+        <div id="live-feed" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-2.5 no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Live Bottom Mic Dock -->
+        <div class="shrink-0 bg-white border-t border-[#112740]/10 px-4 pt-2.5 pb-3">
+          <!-- Live Signal Meter + Auto Bidirectional Status -->
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="live-engine-status" class="text-[11px] font-semibold text-slate-500 truncate">마이크를 누르면 양방향 자동 감지 · 동시번역 시작</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="w-14 h-1.5 rounded-full bg-[#112740]/10 overflow-hidden" title="실시간 마이크 입력 신호">
+                <div id="mic-level-bar" class="h-full w-0 bg-[#43D9B1] rounded-full transition-all duration-75"></div>
+              </div>
+              <button id="btn-save-session" type="button" onclick="saveCurrentConversation()" class="text-[11px] font-bold text-[#0E8F6D] hover:text-[#112740] px-2 py-0.5 rounded-lg bg-[#E9FBF5] hover:bg-[#43D9B1]/30 transition">저장</button>
+              <button id="btn-clear-live" type="button" onclick="clearLiveFeed()" class="text-[11px] font-semibold text-slate-400 hover:text-[#112740] px-1.5 py-0.5">비우기</button>
+            </div>
+          </div>
+
+          <!-- Primary Action Row -->
+          <div class="flex items-center justify-center gap-3">
+            <button id="btn-demo-turn" type="button" onclick="runDemoLiveTurn()" class="px-3 py-2 rounded-xl bg-[#F4F6F9] hover:bg-[#E9FBF5] text-[#112740] border border-[#112740]/10 text-xs font-semibold active:scale-95 transition">
+              체험 데모
+            </button>
+
+            <button id="btn-live-mic" type="button" onclick="toggleLiveSession()" aria-label="실시간 통역 시작 또는 종료" class="relative w-14 h-14 rounded-full bg-[#112740] hover:bg-[#1B3B5E] text-white shadow-lg ring-4 ring-[#43D9B1]/25 flex items-center justify-center active:scale-95 transition">
+              <svg id="mic-icon-idle" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/></svg>
+              <svg id="mic-icon-active" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+            </button>
+
+            <button id="btn-interrupt" type="button" onclick="stopPlaybackNow()" class="px-3 py-2 rounded-xl bg-[#F4F6F9] hover:bg-slate-200 text-[#112740] border border-[#112740]/10 text-xs font-semibold active:scale-95 transition" title="현재 재생 중인 번역 음성 즉시 멈추기">
+              음성 멈춤
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TEXT TRANSLATE ==================== -->
+      <section id="tab-text" class="hidden h-full flex flex-col overflow-y-auto px-3.5 py-3 space-y-3 no-scrollbar">
+
+        <!-- Tone Selector -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-tone="casual" onclick="setTone('casual')" class="tone-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-[#112740]/12">친근한 일상</button>
+          <button type="button" data-tone="travel" onclick="setTone('travel')" class="tone-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-[#112740] text-white border-[#112740] shadow-sm">여행·식당</button>
+          <button type="button" data-tone="business" onclick="setTone('business')" class="tone-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-[#112740]/12">부드러운 업무</button>
+        </div>
+
+        <!-- Input Card -->
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="text-input-lang-label" class="text-[11px] font-bold text-slate-500">한국어 입력</span>
+            <button type="button" onclick="clearTextInput()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-600">지우기</button>
+          </div>
+          <textarea id="text-input" rows="3" placeholder="현지에서 말하거나 보여줄 문장을 입력하세요..." class="w-full resize-none text-[15px] text-slate-900 placeholder-slate-400 focus:outline-none leading-relaxed"></textarea>
+          <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="fillQuickPhrase('덜 맵게 해주세요, 고수는 빼주세요.')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">덜 맵게 해주세요</button>
+              <button type="button" onclick="fillQuickPhrase('현금 결제하면 50위안 할인되나요?')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">할인 문의</button>
+              <button type="button" onclick="fillQuickPhrase('내일 오전 10시에 로비에서 뵐게요.')" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">약속 확인</button>
+            </div>
+            <button id="btn-translate-text" type="button" onclick="translateTextNow()" class="shrink-0 px-4 py-1.5 rounded-xl bg-[#112740] hover:bg-[#1B3B5E] text-white text-xs font-bold shadow-sm active:scale-95 transition">번역</button>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="text-result-card" class="bg-white rounded-2xl p-4 border border-[#43D9B1]/50 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="text-result-badge" class="text-[11px] font-bold text-[#0E8F6D]">중국어 · 자연스러운 의역</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openBigCard()" title="큰 글씨로 보여주기" class="p-1.5 rounded-lg text-slate-500 hover:bg-[#E9FBF5] hover:text-[#112740] transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              </button>
+              <button type="button" onclick="speakTextResult()" title="브라우저 음성으로 듣기" class="p-1.5 rounded-lg text-slate-500 hover:bg-[#E9FBF5] hover:text-[#112740] transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+              </button>
+              <button type="button" onclick="copyTextResult()" title="복사" class="p-1.5 rounded-lg text-slate-500 hover:bg-[#E9FBF5] hover:text-[#112740] transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+              <button id="btn-fav-text" type="button" onclick="toggleFavoriteCurrent()" title="즐겨찾기" class="p-1.5 rounded-lg text-slate-400 hover:bg-[#E9FBF5] hover:text-amber-500 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <p id="text-result-main" class="text-xl font-extrabold text-[#112740] leading-snug break-words">麻烦帮我做微辣一点，不要香菜，谢谢！</p>
+          <p id="text-result-pron" class="text-xs font-semibold text-[#0E8F6D] leading-relaxed break-words [overflow-wrap:anywhere]">마판 방 워 쭤 웨이 라 이디엔, 부야오 샹차이, 셰셰! · Máfán bāng wǒ zuò wēilà yīdiǎn, bùyào xiāngcài, xièxie!</p>
+
+          <!-- On-demand Back Translation -->
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button id="btn-back-translate" type="button" onclick="runBackTranslation()" class="text-[11px] font-bold text-[#112740] hover:text-[#0E8F6D] bg-[#E9FBF5] border border-[#43D9B1]/40 px-2.5 py-1 rounded-lg transition">역번역 확인</button>
+            <span id="text-latency-label" class="text-[10px] text-slate-400">빠른 스트리밍</span>
+          </div>
+          <div id="back-translation-box" class="hidden text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 border border-slate-200/70"></div>
+        </div>
+
+        <!-- Saved Favorites -->
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-extrabold text-slate-700">자주 쓰는 표현 (즐겨찾기)</h2>
+            <span id="fav-count" class="text-[11px] text-slate-400">0개</span>
+          </div>
+          <div id="favorites-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: HISTORY & SUMMARY ==================== -->
+      <section id="tab-history" class="hidden h-full flex flex-col overflow-hidden">
+        <!-- Session List View -->
+        <div id="history-list-view" class="h-full flex flex-col px-3.5 py-3">
+          <div class="shrink-0 mb-2.5">
+            <input id="history-search" type="search" oninput="renderHistoryList()" placeholder="대화 내용, 장소, 키워드 검색..." class="w-full bg-white border border-[#112740]/12 rounded-xl px-3.5 py-2 text-xs text-[#112740] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#43D9B1]" />
+          </div>
+          <div id="history-cards" class="flex-1 min-h-0 overflow-y-auto space-y-2.5 no-scrollbar pb-2"></div>
+        </div>
+
+        <!-- Session Detail View -->
+        <div id="history-detail-view" class="hidden h-full flex flex-col overflow-hidden">
+          <div class="shrink-0 px-3.5 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="closeSessionDetail()" class="flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-slate-900">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              목록
+            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="refreshSessionSummary()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E9FBF5] text-[#0E8F6D] hover:bg-[#43D9B1]/30 transition">요약 갱신</button>
+              <button type="button" onclick="copySessionText()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#F4F6F9] text-[#112740] hover:bg-slate-200 transition">복사</button>
+              <button type="button" onclick="downloadSessionTXT()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#112740] text-white hover:bg-[#1B3B5E] transition">TXT 저장</button>
+            </div>
+          </div>
+
+          <div id="history-detail-body" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3 no-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SETTINGS ==================== -->
+      <section id="tab-settings" class="hidden h-full overflow-y-auto px-3.5 py-3 space-y-3 no-scrollbar">
+
+        <!-- Gemini API Key Card -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <h2 class="text-sm font-extrabold text-slate-900 whitespace-nowrap">Gemini API 연결</h2>
+              <button type="button" onclick="openApiHelpModal()" aria-label="API 키 발급 및 비용 안내" class="w-5 h-5 rounded-full bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 text-xs font-extrabold flex items-center justify-center hover:bg-[#43D9B1]/30 transition">?</button>
+            </div>
+            <span id="api-verify-badge" class="text-[11px] font-bold text-slate-400 truncate max-w-[155px] text-right">미확인</span>
+          </div>
+
+          <div class="flex gap-1.5">
+            <input id="input-api-key" type="password" placeholder="AIza... API 키 입력" class="flex-1 min-w-0 bg-[#F4F6F9] border border-[#112740]/12 rounded-xl px-3 py-2 text-xs text-[#112740] focus:outline-none focus:ring-2 focus:ring-[#43D9B1]" />
+            <button type="button" onclick="saveApiKey()" class="shrink-0 px-3 py-2 rounded-xl bg-[#112740] text-white text-xs font-bold hover:bg-[#1B3B5E] transition">저장</button>
+            <button id="btn-verify-key" type="button" onclick="verifyApiKey()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">검증</button>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">키는 현재 브라우저에만 저장됩니다. 실시간 양방향 음성 통역은 Google Gemini Live WebSocket에 직접 연결됩니다.</p>
+        </div>
+
+        <!-- Live Voice Engine Settings -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">실시간 음성 통역 설정</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="select-live-model" class="block text-[11px] font-bold text-slate-500 mb-1">실시간 음성 모델</label>
+              <select id="select-live-model" onchange="saveLiveSettings()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800">
+                <option value="gemini-4-live">Gemini 4 Live (추천)</option>
+                <option value="gemini-3.8-live">Gemini 3.8 Live</option>
+                <option value="gemini-2.5-flash-native-audio-latest">3.8 Flash Native Audio</option>
+              </select>
+            </div>
+            <div>
+              <label for="select-live-voice" class="block text-[11px] font-bold text-slate-500 mb-1">통역 음성</label>
+              <select id="select-live-voice" onchange="saveLiveSettings()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800">
+                <option value="Aoede">Aoede (차분·명료)</option>
+                <option value="Kore">Kore (자연·따뜻)</option>
+                <option value="Puck">Puck (경쾌·빠름)</option>
+              </select>
+            </div>
+          </div>
+          <!-- 1-click Mic Diagnostic (API 없이 기기 마이크 단독 점검) -->
+          <div class="pt-2.5 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#112740]">마이크 기기 단독 점검</span>
+              <button id="btn-mic-diag" type="button" onclick="toggleMicDiagnostic()" class="px-2.5 py-1 rounded-lg bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 text-[11px] font-bold hover:bg-[#43D9B1]/30 transition">마이크 테스트 시작</button>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#112740]/10 overflow-hidden">
+              <div id="mic-diag-bar" class="h-full w-0 bg-[#43D9B1] rounded-full transition-all duration-75"></div>
+            </div>
+            <p id="mic-diag-status" class="text-[11px] text-slate-500 leading-relaxed">API 연결 없이 노트북·폰 마이크 입력과 권한만 바로 확인합니다.</p>
+          </div>
+        </div>
+
+        <!-- Text Translation Model -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <h2 class="text-sm font-extrabold text-slate-900">텍스트 번역 모델 선택</h2>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-tier="free" onclick="setTextModelTier('free')" class="tier-btn py-2 px-2 rounded-xl text-xs font-bold border transition">무료</button>
+            <button type="button" data-tier="lite" onclick="setTextModelTier('lite')" class="tier-btn py-2 px-2 rounded-xl text-xs font-bold border transition">3.5 Flash-Lite</button>
+            <button type="button" data-tier="flash" onclick="setTextModelTier('flash')" class="tier-btn py-2 px-2 rounded-xl text-xs font-bold border transition">3.8 Flash</button>
+          </div>
+          <label class="flex items-center justify-between pt-1 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-700">빠른 번역 (설명 생략)</span>
+            <input id="chk-fast-mode" type="checkbox" onchange="saveLiveSettings()" class="w-4 h-4 accent-[#112740] rounded" />
+          </label>
+        </div>
+
+        <!-- Language Toggles -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <h2 class="text-sm font-extrabold text-slate-900">사용할 언어</h2>
+          <div id="settings-lang-list" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Custom Glossary (Max 30) -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900">맞춤 용어 사전</h2>
+            <span id="glossary-count" class="text-[11px] font-semibold text-slate-400">0 / 30</span>
+          </div>
+          <p class="text-[11px] text-slate-400">고유명사·상품명·지명을 등록하면 실시간 통역과 텍스트 번역에 즉시 반영됩니다.</p>
+          <div class="flex gap-1.5">
+            <input id="glossary-src" type="text" placeholder="원문 (예: 단가)" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
+            <input id="glossary-tgt" type="text" placeholder="번역 (예: 单价)" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs" />
+            <button type="button" onclick="addGlossaryTerm()" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#112740] text-white text-xs font-bold hover:bg-[#1B3B5E]">추가</button>
+          </div>
+          <div id="glossary-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Data Backup & Reset -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <h2 class="text-sm font-extrabold text-slate-900">기록 백업 및 정리</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportBackupJSON()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">JSON 백업</button>
+            <label class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold text-center cursor-pointer transition">
+              JSON 복원
+              <input id="input-restore-json" type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+          <button type="button" onclick="clearSampleData()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">예시 대화·샘플 기록 비우기</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="shrink-0 bg-white border-t border-[#112740]/10 grid grid-cols-4 px-2 py-1.5 z-20">
+      <button type="button" data-tab="live" onclick="switchTab('live')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[#112740] bg-[#E9FBF5]/80 font-bold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/></svg>
+        <span class="text-[10px] mt-0.5">실시간</span>
+      </button>
+      <button type="button" data-tab="text" onclick="switchTab('text')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+        <span class="text-[10px] mt-0.5">텍스트</span>
+      </button>
+      <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="text-[10px] mt-0.5">기록·요약</span>
+      </button>
+      <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="text-[10px] mt-0.5">설정</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 max-w-[88%] text-center break-words leading-snug bg-[#112740]/95 text-white border border-[#43D9B1]/30 text-xs font-semibold px-4 py-2 rounded-2xl shadow-lg opacity-0 transition-opacity duration-200 z-50"></div>
+
+    <!-- Modal: Big Card (Text Result) -->
+    <div id="modal-big-card" class="hidden absolute inset-0 bg-[#112740] text-white z-40 flex flex-col justify-between p-6">
+      <div class="flex items-center justify-between">
+        <span id="big-card-lang" class="text-xs font-bold text-[#43D9B1]">중국어</span>
+        <button type="button" onclick="closeBigCard()" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold hover:bg-white/25">닫기</button>
+      </div>
+      <div class="my-auto text-center space-y-4">
+        <p id="big-card-main" class="text-3xl font-extrabold leading-snug break-words"></p>
+        <p id="big-card-pron" class="text-sm text-[#A8EBD8] font-semibold"></p>
+      </div>
+      <button type="button" onclick="speakTextResult()" class="w-full py-3 rounded-2xl bg-[#43D9B1] text-[#112740] font-extrabold text-sm hover:bg-[#5BE3BF] transition">음성으로 다시 들려주기</button>
+    </div>
+
+    <!-- Modal: Face-to-Face Live Subtitle (Flip 180° for Opposite Person) -->
+    <div id="modal-face" class="hidden absolute inset-0 bg-[#112740] text-white z-40 flex flex-col justify-between p-5">
+      <div id="face-top-pane" class="flex-1 flex flex-col justify-center items-center text-center p-4 rounded-2xl bg-white/10 border border-[#43D9B1]/25 flip-180">
+        <span class="text-[11px] font-bold text-[#43D9B1] mb-2">상대방이 보는 화면</span>
+        <p id="face-translated-text" class="text-2xl font-extrabold leading-snug break-words">실시간 통역을 시작하면 번역 문장이 크게 표시됩니다.</p>
+      </div>
+      <div class="py-3 flex items-center justify-between gap-2">
+        <button type="button" onclick="toggleLiveSession()" id="btn-face-mic" class="flex-1 py-2.5 rounded-xl bg-[#43D9B1] text-[#112740] text-xs font-extrabold hover:bg-[#5BE3BF] transition">실시간 통역 시작/중지</button>
+        <button type="button" onclick="closeFaceToFaceModal()" class="px-4 py-2.5 rounded-xl bg-white/15 text-xs font-bold hover:bg-white/25">닫기</button>
+      </div>
+      <div class="flex-1 flex flex-col justify-center items-center text-center p-4 rounded-2xl bg-white/5 border border-white/10">
+        <span class="text-[11px] font-bold text-[#A8EBD8] mb-2">내가 보는 화면 (원문 / 상대방 말)</span>
+        <p id="face-original-text" class="text-lg font-bold text-slate-100 leading-snug break-words">대화를 시작해 보세요.</p>
+      </div>
+    </div>
+
+    <!-- Modal: API Key & Cost Help -->
+    <div id="modal-api-help" class="hidden absolute inset-0 bg-[#112740]/60 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl space-y-3.5 max-h-[85%] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#112740]">Gemini API 키 발급 &amp; 비용 안내</h3>
+          <button type="button" onclick="closeApiHelpModal()" class="w-7 h-7 rounded-full bg-[#F4F6F9] text-slate-500 font-bold text-sm">✕</button>
+        </div>
+
+        <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-4 leading-relaxed">
+          <li><strong>Google AI Studio</strong>(aistudio.google.com)에 구글 계정으로 로그인합니다.</li>
+          <li>좌측 메뉴 <strong>Get API key → Create API key</strong>를 눌러 키를 복사합니다.</li>
+          <li>TalkShuttle 설정 화면에 붙여넣고 <strong>저장 → 검증</strong>을 누르면 바로 연결됩니다.</li>
+        </ol>
+
+        <div class="bg-[#FBF9F8] rounded-2xl p-3 border border-[#112740]/10 space-y-2">
+          <p class="text-xs font-extrabold text-[#112740]">체감 비용 기준 (2026년 공식 단가 기준)</p>
+          <div class="text-[11px] text-slate-600 space-y-1.5 leading-relaxed">
+            <p>• <strong>실시간 양방향 음성 (`gemini-4-live`)</strong>: 무료 티어에서 테스트 가능. 유료 전환 시 오디오 입력 \$3 / 출력 \$12 (1M 토큰). 컨텍스트 압축 적용 시 10분 대화 약 500~900원 수준.</p>
+            <p>• <strong>텍스트 번역 (`3.5 Flash-Lite`)</strong>: 무료 티어 제공. 유료 시 1시간 연속 입력 약 40원(\$0.03) 수준.</p>
+            <p>• <strong>텍스트 번역 (`3.8 Flash`)</strong>: 유료 시 1시간 연속 입력 약 200원(\$0.13) 수준.</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeApiHelpModal()" class="w-full py-2.5 rounded-xl bg-[#112740] text-white text-xs font-bold hover:bg-[#1B3B5E]">확인</button>
+      </div>
+    </div>
+
+    <!-- Modal: Edit Mistranslation -->
+    <div id="modal-edit-msg" class="hidden absolute inset-0 bg-[#112740]/60 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-[#112740]">오역 수정 및 메모</h3>
+          <button type="button" onclick="closeEditModal()" class="w-7 h-7 rounded-full bg-[#F4F6F9] text-slate-500 font-bold text-xs">✕</button>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">원문</label>
+          <p id="edit-msg-orig" class="text-xs text-slate-600 bg-[#FBF9F8] p-2.5 rounded-xl border border-[#112740]/12"></p>
+        </div>
+        <div>
+          <label for="edit-msg-input" class="block text-[11px] font-bold text-slate-500 mb-1">수정할 번역</label>
+          <textarea id="edit-msg-input" rows="3" class="w-full text-xs border border-[#112740]/20 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-[#43D9B1]"></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeEditModal()" class="flex-1 py-2 rounded-xl bg-[#F4F6F9] text-[#112740] text-xs font-bold">취소</button>
+          <button type="button" onclick="saveEditedMessage()" class="flex-1 py-2 rounded-xl bg-[#112740] text-white text-xs font-bold hover:bg-[#1B3B5E]">수정 저장</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const LANGUAGES = [
+      { code: 'ko', name: '한국어', native: '한국어', bcp47: 'ko-KR' },
+      { code: 'en', name: '영어', native: 'English', bcp47: 'en-US' },
+      { code: 'zh', name: '중국어', native: '中文', bcp47: 'zh-CN' },
+      { code: 'vi', name: '베트남어', native: 'Tiếng Việt', bcp47: 'vi-VN' },
+      { code: 'th', name: '태국어', native: 'ไทย', bcp47: 'th-TH' }
+    ];
+
+    const STORAGE_KEY = 'talkshuttle_live_v1_state';
+
+    const DEFAULT_SESSIONS = [
+      {
+        id: 'sample-1',
+        isSample: true,
+        title: '현지 식당 주문 & 결제 문의 (예시)',
+        date: formatNowString(),
+        srcLang: 'ko',
+        tgtLang: 'zh',
+        messages: [
+          { id: 'm1', direction: 'me', original: '덜 맵게 해주세요, 고수는 빼주세요.', translated: '麻烦帮我做微辣一点，不要香菜，谢谢！', time: '12:14', edited: false },
+          { id: 'm2', direction: 'other', original: '好的，大概15分钟左右上菜。', translated: '네 알겠습니다. 15분 정도 뒤에 음식 나옵니다.', time: '12:14', edited: false },
+          { id: 'm3', direction: 'me', original: '알리페이 결제 되나요? 영수증도 부탁해요.', translated: '可以用支付宝付款吗？也请给我一张收据。', time: '12:15', edited: false }
+        ],
+        summary: {
+          confirmed: ['덜 맵게·고수 제외 요청 완료', '조리 소요 시간 약 15분 안내 받음'],
+          pending: [{ item: '결제 수단', status: '알리페이 결제 및 영수증 발급 확인 필요' }],
+          todos: [
+            { text: '음식 나올 때 고수 제외 여부 확인', done: false },
+            { text: '결제 후 영수증 수령', done: false }
+          ]
+        }
+      }
+    ];
+
+    const DEMO_TURNS = [
+      { direction: 'me', original: '여기서 시내 중심까지 택시로 얼마나 걸려요?', translated: '请问从这里打车到市中心大概要多久？' },
+      { direction: 'other', original: '现在不堵车，大概20分钟，车费45元左右。', translated: '지금 안 막혀서 20분 정도 걸리고, 택시비는 45위안쯤 나와요.' },
+      { direction: 'me', original: '그럼 호텔 앞까지 부탁드릴게요.', translated: '那麻烦送我到酒店门口，谢谢。' }
+    ];
+
+    let state = {
+      activeTab: 'live',
+      srcLang: 'ko',
+      tgtLang: 'zh',
+      enabledLangs: ['ko', 'en', 'zh', 'vi', 'th'],
+      tone: 'travel',
+      apiKey: '',
+      liveModel: 'gemini-4-live',
+      liveVoice: 'Aoede',
+      textModelTier: 'free',
+      fastMode: true,
+      audioOutputOn: true,
+      noiseSuppressionOn: true,
+      liveMessages: [],
+      favorites: [
+        { id: 'fav-1', src: '덜 맵게 해주세요, 고수는 빼주세요.', tgt: '麻烦帮我做微辣一点，不要香菜，谢谢！', pron: '마판 방 워 쭤 웨이 라 이디엔, 부야오 샹차이, 셰셰!', lang: 'zh' }
+      ],
+      sessions: JSON.parse(JSON.stringify(DEFAULT_SESSIONS)),
+      glossary: [
+        { src: '고수', tgt: '香菜' }
+      ],
+      currentTextResult: {
+        src: '덜 맵게 해주세요, 고수는 빼주세요.',
+        main: '麻烦帮我做微辣一点，不要香菜，谢谢！',
+        pron: '마판 방 워 쭤 웨이 라 이디엔, 부야오 샹차이, 셰셰! · Máfán bāng wǒ zuò wēilà yīdiǎn, bùyào xiāngcài, xièxie!'
+      }
+    };
+
+    let activeSessionId = null;
+    let editTarget = null;
+    let deleteConfirmId = null;
+    let textAbortController = null;
+    let demoStepIndex = 0;
+
+    // ==================== LIVE WEBSOCKET ENGINE STATE ====================
+    const liveEngine = {
+      active: false,
+      ws: null,
+      micStream: null,
+      inputCtx: null,
+      processor: null,
+      analyser: null,
+      meterRaf: null,
+      outputCtx: null,
+      nextPlayTime: 0,
+      activeSources: [],
+      pendingInputText: '',
+      pendingOutputText: '',
+      turnStartTs: 0,
+      reconnecting: false
+    };
+
+    // ==================== STORAGE & UTILITIES ====================
+    function formatNowString() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatTimeNow() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function highlightKeyEntities(text, isDarkBg = false) {
+      const safe = escapeHTML(text);
+      const cls = isDarkBg
+        ? 'bg-white/20 text-white px-1 rounded font-extrabold'
+        : 'bg-amber-100 text-amber-900 px-1 rounded font-extrabold';
+      const re = /(\d[\d,.]*(?:\s?(?:원|위안|달러|유로|바트|동|엔|%|명|개|시|분|시간|일|월|년|kg|km|m|元|块|USD|KRW|CNY|THB|VND|AM|PM|am|pm))?|\$\s?\d[\d,.]*)/g;
+      return safe.replace(re, `<mark class="${cls}">$1</mark>`);
+    }
+
+    function getLangName(code) {
+      const found = LANGUAGES.find(l => l.code === code);
+      return found ? found.name : code;
+    }
+
+    function getLangBcp47(code) {
+      const found = LANGUAGES.find(l => l.code === code);
+      return found ? found.bcp47 : 'en-US';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('saymate_live_v7_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+        // Migrate legacy API key if user saved one in earlier prototype
+        if (!state.apiKey) {
+          const legacyKey = localStorage.getItem('saymate_gemini_api_key') || localStorage.getItem('flowtalk_gemini_api_key');
+          if (legacyKey) state.apiKey = legacyKey;
+        }
+        state.apiKey = sanitizeApiKey(state.apiKey);
+      } catch (e) { /* storage restricted */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          srcLang: state.srcLang,
+          tgtLang: state.tgtLang,
+          enabledLangs: state.enabledLangs,
+          tone: state.tone,
+          apiKey: state.apiKey,
+          liveModel: state.liveModel,
+          liveVoice: state.liveVoice,
+          textModelTier: state.textModelTier,
+          fastMode: state.fastMode,
+          audioOutputOn: state.audioOutputOn,
+          noiseSuppressionOn: state.noiseSuppressionOn,
+          favorites: state.favorites,
+          sessions: state.sessions,
+          glossary: state.glossary
+        }));
+      } catch (e) { /* ignore quota */ }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('복사되었습니다')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('복사되었습니다'); } catch (e) { showToast('복사에 실패했습니다'); }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== DIRECTION DETECTION (HONEST LANGUAGE-BASED) ====================
+    function detectDirectionFromText(text) {
+      const hasHangul = /[가-힣]/.test(text);
+      const hasHan = /[\u4e00-\u9fff]/.test(text);
+      const hasThai = /[\u0e00-\u0e7f]/.test(text);
+      const hasViet = /[ăâđêôơưĂÂĐÊÔƠƯàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/.test(text);
+
+      let detected = 'en';
+      if (hasHangul) detected = 'ko';
+      else if (hasHan) detected = 'zh';
+      else if (hasThai) detected = 'th';
+      else if (hasViet) detected = 'vi';
+
+      return detected === state.srcLang ? 'me' : 'other';
+    }
+
+    // ==================== PCM AUDIO HELPERS (16kHz IN / 24kHz OUT) ====================
+    function downsampleBuffer(buffer, inputRate, targetRate) {
+      if (inputRate === targetRate) return buffer;
+      const ratio = inputRate / targetRate;
+      const newLength = Math.round(buffer.length / ratio);
+      const result = new Float32Array(newLength);
+      let offsetResult = 0;
+      let offsetBuffer = 0;
+      while (offsetResult < result.length) {
+        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+        let accum = 0;
+        let count = 0;
+        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+          accum += buffer[i];
+          count++;
+        }
+        result[offsetResult] = count > 0 ? accum / count : 0;
+        offsetResult++;
+        offsetBuffer = nextOffsetBuffer;
+      }
+      return result;
+    }
+
+    function floatTo16BitPCMBase64(float32Array) {
+      const pcm16 = new Int16Array(float32Array.length);
+      for (let i = 0; i < float32Array.length; i++) {
+        const s = Math.max(-1, Math.min(1, float32Array[i]));
+        pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+      }
+      const bytes = new Uint8Array(pcm16.buffer);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function playPcm24kBase64(base64Str) {
+      if (!state.audioOutputOn) return;
+      try {
+        if (!liveEngine.outputCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          liveEngine.outputCtx = new AC({ sampleRate: 24000 });
+        }
+        const ctx = liveEngine.outputCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const binary = atob(base64Str);
+        const len = binary.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+        const pcm16 = new Int16Array(bytes.buffer);
+        const float32 = new Float32Array(pcm16.length);
+        for (let i = 0; i < pcm16.length; i++) float32[i] = pcm16[i] / 32768;
+
+        const audioBuffer = ctx.createBuffer(1, float32.length, 24000);
+        audioBuffer.copyToChannel(float32, 0);
+
+        const source = ctx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        const startAt = Math.max(now + 0.015, liveEngine.nextPlayTime);
+        source.start(startAt);
+        liveEngine.nextPlayTime = startAt + audioBuffer.duration;
+        liveEngine.activeSources.push(source);
+        source.onended = () => {
+          liveEngine.activeSources = liveEngine.activeSources.filter(s => s !== source);
+        };
+      } catch (e) {
+        console.warn('PCM playback error', e);
+      }
+    }
+
+    function stopPlaybackNow() {
+      liveEngine.activeSources.forEach(src => {
+        try { src.stop(); } catch (e) {}
+      });
+      liveEngine.activeSources = [];
+      liveEngine.nextPlayTime = 0;
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      showToast('음성 재생을 멈췄습니다');
+    }
+
+    // ==================== GEMINI LIVE WEBSOCKET SESSION ====================
+    function buildLiveSystemInstruction() {
+      const srcName = getLangName(state.srcLang);
+      const tgtName = getLangName(state.tgtLang);
+      const glossaryLine = state.glossary.length
+        ? `\nCustom Glossary (preserve strictly): ${state.glossary.slice(0, 30).map(g => `${g.src}=${g.tgt}`).join(', ')}.`
+        : '';
+      return `You are TalkShuttle, an ultra-fast real-time face-to-face interpreter.
+Rules:
+1. Automatically detect WHATEVER language is spoken.
+2. If the speaker speaks ${srcName}, IMMEDIATELY speak ONLY the natural, conversational ${tgtName} translation.
+3. If the speaker speaks ANY other language (${tgtName}, English, Japanese, etc.), IMMEDIATELY speak ONLY the natural, conversational ${srcName} translation.
+4. Translate meaning naturally for everyday/travel/light-business conversation—never translate stiffly word-for-word.
+5. NEVER answer questions, add greetings, explain, or comment. Output ONLY the spoken translation as fast as possible.${glossaryLine}`;
+    }
+
+    async function toggleLiveSession() {
+      if (liveEngine.active) {
+        stopLiveSession(false);
+        return;
+      }
+      if (!state.apiKey.trim()) {
+        showToast('설정 탭에서 Gemini API 키를 먼저 입력해 주세요');
+        switchTab('settings');
+        return;
+      }
+      await startLiveSession();
+    }
+
+    function showLiveError(title, detail) {
+      const box = document.getElementById('live-error-banner');
+      if (!box) return;
+      document.getElementById('live-error-title').textContent = title;
+      document.getElementById('live-error-detail').textContent = detail;
+      box.classList.remove('hidden');
+    }
+
+    function hideLiveError() {
+      const box = document.getElementById('live-error-banner');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function startLiveSession() {
+      if (liveEngine.active) return;
+      hideLiveError();
+      updateLiveStatusUI('connecting', '마이크 및 Gemini Live 연결 중...');
+
+      // Stop mic diagnostic if running so the microphone isn't held twice
+      if (micDiag.active) stopMicDiagnostic();
+
+      // Pre-create & resume AudioContext synchronously inside user gesture so Chrome/Safari never suspends it
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let preCtx = null;
+      if (AC) {
+        try {
+          preCtx = new AC();
+          if (preCtx.state === 'suspended') { preCtx.resume().catch(() => {}); }
+        } catch (e) { preCtx = null; }
+      }
+
+      // 1. Open Microphone safely (without strict sampleRate lock that fails on Android WebView)
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showLiveError(
+          '마이크 기능을 사용할 수 없는 화면입니다',
+          '현재 미리보기 환경에서 브라우저 마이크 API가 차단되어 있습니다. HTML 파일을 저장해 크롬·사파리 등 일반 브라우저(HTTPS)에서 열어야 마이크가 작동합니다.'
+        );
+        stopLiveSession(true);
+        return;
+      }
+
+      let stream;
+      try {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: state.noiseSuppressionOn,
+              autoGainControl: true
+            }
+          });
+        } catch (constraintErr) {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+      } catch (micErr) {
+        const errName = micErr?.name || 'Error';
+        const hint = (errName === 'NotAllowedError' || errName === 'PermissionDeniedError')
+          ? '미리보기 화면의 마이크 권한이 차단되었거나 거절되었습니다. 브라우저 주소창 권한을 허용하거나, HTML 파일을 크롬/사파리에서 직접 열어 실행해 주세요.'
+          : (micErr?.message || '마이크 장치를 열 수 없습니다.');
+        showLiveError(`마이크 연결 실패 (${errName})`, hint);
+        stopLiveSession(true);
+        return;
+      }
+
+      liveEngine.micStream = stream;
+      liveEngine.inputCtx = preCtx;
+
+      // Helper: seamlessly switch to HTTPS fast voice mode without releasing the open mic stream
+      let wsSetupCompleted = false;
+      let wsFallbackTriggered = false;
+      let wsSetupTimer = null;
+      const triggerHttpsFallback = () => {
+        if (wsFallbackTriggered || wsSetupCompleted || !liveEngine.micStream) return;
+        wsFallbackTriggered = true;
+        if (wsSetupTimer) { clearTimeout(wsSetupTimer); wsSetupTimer = null; }
+        if (liveEngine.ws) {
+          try { liveEngine.ws.onopen = liveEngine.ws.onmessage = liveEngine.ws.onerror = liveEngine.ws.onclose = null; liveEngine.ws.close(); } catch (e) {}
+          liveEngine.ws = null;
+        }
+        hideLiveError();
+        startHttpsVoiceFallback(stream);
+      };
+
+      try {
+        // 2. Try WebSocket to Gemini Live API; if blocked or rejected before setup, seamlessly fall back to HTTPS fast voice mode
+        const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(sanitizeApiKey(state.apiKey))}`;
+        let ws;
+        try {
+          ws = new WebSocket(wsUrl);
+        } catch (wsBlockedErr) {
+          triggerHttpsFallback();
+          return;
+        }
+        liveEngine.ws = ws;
+        wsSetupTimer = setTimeout(() => {
+          if (!wsSetupCompleted && !wsFallbackTriggered) triggerHttpsFallback();
+        }, 4000);
+
+        ws.onopen = () => {
+          const setupPayload = {
+            setup: {
+              model: `models/${state.liveModel}`,
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: {
+                      voiceName: state.liveVoice
+                    }
+                  }
+                }
+              },
+              systemInstruction: {
+                parts: [{ text: buildLiveSystemInstruction() }]
+              },
+              inputAudioTranscription: {},
+              outputAudioTranscription: {},
+              contextWindowCompression: {
+                slidingWindow: {}
+              }
+            }
+          };
+          ws.send(JSON.stringify(setupPayload));
+        };
+
+        ws.onmessage = async (event) => {
+          let rawText = event.data;
+          if (rawText instanceof Blob) {
+            rawText = await rawText.text();
+          }
+          let msg;
+          try { msg = JSON.parse(rawText); } catch (e) { return; }
+
+          if (msg.setupComplete) {
+            wsSetupCompleted = true;
+            if (wsSetupTimer) { clearTimeout(wsSetupTimer); wsSetupTimer = null; }
+            liveEngine.active = true;
+            liveEngine.reconnecting = false;
+            startMicStreaming(stream);
+            updateLiveStatusUI('active', `실시간 통역 중 (${getLangName(state.srcLang)} ↔ ${getLangName(state.tgtLang)})`);
+            showToast('실시간 양방향 통역이 시작되었습니다');
+            return;
+          }
+
+          if (msg.goAway) {
+            // Auto-reconnect seamlessly before 10-min limit
+            if (!liveEngine.reconnecting && liveEngine.active) {
+              liveEngine.reconnecting = true;
+              showToast('세션을 자동 갱신합니다...');
+              stopLiveSession(true);
+              setTimeout(() => startLiveSession(), 350);
+            }
+            return;
+          }
+
+          const sc = msg.serverContent;
+          if (!sc) return;
+
+          if (sc.interrupted) {
+            stopPlaybackNow();
+          }
+
+          if (sc.inputTranscription && sc.inputTranscription.text) {
+            if (!liveEngine.turnStartTs) liveEngine.turnStartTs = performance.now();
+            liveEngine.pendingInputText += sc.inputTranscription.text;
+            updateStreamingBanner();
+          }
+
+          if (sc.outputTranscription && sc.outputTranscription.text) {
+            liveEngine.pendingOutputText += sc.outputTranscription.text;
+            if (liveEngine.turnStartTs) {
+              const ms = Math.round(performance.now() - liveEngine.turnStartTs);
+              document.getElementById('live-latency-pill').textContent = `응답 ${ms}ms`;
+              liveEngine.turnStartTs = 0;
+            }
+            updateStreamingBanner();
+          }
+
+          if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+            for (const part of sc.modelTurn.parts) {
+              if (part.inlineData && part.inlineData.data && (part.inlineData.mimeType || '').startsWith('audio/pcm')) {
+                playPcm24kBase64(part.inlineData.data);
+              }
+            }
+          }
+
+          if (sc.turnComplete) {
+            finalizeLiveTurn();
+          }
+        };
+
+        ws.onerror = () => {
+          if (!wsSetupCompleted) {
+            triggerHttpsFallback();
+            return;
+          }
+          showLiveError(
+            'WebSocket 연결 오류',
+            'Gemini Live 서버와 연결할 수 없습니다. API 키, 네트워크(해외/VPN 환경), 또는 설정 탭의 실시간 음성 모델을 확인해 주세요.'
+          );
+        };
+
+        ws.onclose = (ev) => {
+          if (liveEngine.reconnecting || wsFallbackTriggered) return;
+          if (!wsSetupCompleted) {
+            triggerHttpsFallback();
+            return;
+          }
+          const wasActive = liveEngine.active;
+          const code = ev.code || 0;
+          const reason = ev.reason || '';
+          if (code !== 1000) {
+            let hint = reason || '서버에서 연결을 닫았습니다.';
+            if (code === 1008) {
+              hint = `모델(${state.liveModel}) 미지원 또는 API 키 권한 문제입니다. 설정 탭에서 다른 실시간 음성 모델로 변경해 보세요. (${reason})`;
+            } else if (code === 1006) {
+              hint = '네트워크 차단 또는 WebSocket 연결 실패입니다. API 키가 유효한지, 현재 네트워크에서 Google API 접속이 가능한지 확인해 주세요.';
+            }
+            showLiveError(`실시간 연결 종료 (코드 ${code})`, hint);
+            stopLiveSession(true);
+          } else if (wasActive) {
+            stopLiveSession(false);
+          }
+        };
+
+      } catch (err) {
+        showLiveError('실시간 통역 시작 실패', maskApiKeyInText(err?.message || '알 수 없는 오류가 발생했습니다.'));
+        stopLiveSession(true);
+      }
+    }
+
+    function startMicStreaming(stream) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = (liveEngine.inputCtx && liveEngine.inputCtx.state !== 'closed') ? liveEngine.inputCtx : new AC();
+      if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
+      liveEngine.inputCtx = ctx;
+
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      liveEngine.analyser = analyser;
+
+      // 2048 samples @48kHz ~= 42ms chunks (low latency, broad mobile browser support)
+      const processor = ctx.createScriptProcessor(2048, 1, 1);
+      liveEngine.processor = processor;
+
+      processor.onaudioprocess = (e) => {
+        if (!liveEngine.active || !liveEngine.ws || liveEngine.ws.readyState !== WebSocket.OPEN) return;
+        const inputData = e.inputBuffer.getChannelData(0);
+        const pcm16k = downsampleBuffer(inputData, ctx.sampleRate, 16000);
+        const b64 = floatTo16BitPCMBase64(pcm16k);
+        liveEngine.ws.send(JSON.stringify({
+          realtimeInput: {
+            audio: {
+              data: b64,
+              mimeType: 'audio/pcm;rate=16000'
+            }
+          }
+        }));
+      };
+
+      source.connect(analyser);
+      source.connect(processor);
+      processor.connect(ctx.destination);
+
+      // Simple real mic level bar
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
+      const updateMeter = () => {
+        if (!liveEngine.active || !liveEngine.analyser) return;
+        liveEngine.analyser.getByteTimeDomainData(freqData);
+        let sum = 0;
+        for (let i = 0; i < freqData.length; i++) {
+          const v = (freqData[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / freqData.length);
+        const pct = Math.min(100, Math.round(rms * 380));
+        const bar = document.getElementById('mic-level-bar');
+        if (bar) bar.style.width = `${pct}%`;
+        liveEngine.meterRaf = requestAnimationFrame(updateMeter);
+      };
+      updateMeter();
+    }
+
+    const httpsVoice = {
+      active: false,
+      recorder: null,
+      chunks: [],
+      speaking: false,
+      speechStartTs: 0,
+      silenceStart: 0,
+      inFlightCount: 0,
+      ttsPlaying: false
+    };
+
+    function startHttpsVoiceFallback(stream) {
+      if (typeof MediaRecorder === 'undefined') {
+        showLiveError('음성 녹음 미지원 브라우저', '현재 브라우저에서 MediaRecorder를 지원하지 않습니다. 최신 크롬 또는 사파리에서 열어주세요.');
+        stopLiveSession(true);
+        return;
+      }
+
+      liveEngine.active = true;
+      httpsVoice.active = true;
+      httpsVoice.chunks = [];
+      httpsVoice.speaking = false;
+      httpsVoice.speechStartTs = 0;
+      httpsVoice.silenceStart = 0;
+      httpsVoice.inFlightCount = 0;
+      httpsVoice.ttsPlaying = false;
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = (liveEngine.inputCtx && liveEngine.inputCtx.state !== 'closed') ? liveEngine.inputCtx : new AC();
+      if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
+      liveEngine.inputCtx = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      liveEngine.analyser = analyser;
+      source.connect(analyser);
+
+      const mime = (typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))
+        ? 'audio/webm;codecs=opus'
+        : ((typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported('audio/mp4')) ? 'audio/mp4' : '');
+
+      const startChunkRecorder = () => {
+        if (!httpsVoice.active || !liveEngine.micStream) return;
+        const localChunks = [];
+        try {
+          const rec = mime ? new MediaRecorder(liveEngine.micStream, { mimeType: mime }) : new MediaRecorder(liveEngine.micStream);
+          httpsVoice.recorder = rec;
+          rec.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) localChunks.push(ev.data);
+          };
+          rec.onstop = () => {
+            // Immediately start next recorder with zero gap so continuous speech is never missed
+            if (httpsVoice.active) startChunkRecorder();
+            if (!localChunks.length) return;
+            const blob = new Blob(localChunks, { type: mime || 'audio/webm' });
+            if (blob.size < 1400) return;
+            // Stream-translate this segment concurrently without blocking recording
+            sendHttpsVoiceChunk(blob, mime || 'audio/webm');
+          };
+          rec.start();
+        } catch (e) {
+          showLiveError('음성 녹음 초기화 실패', maskApiKeyInText(e?.message || ''));
+          stopLiveSession(true);
+        }
+      };
+
+      startChunkRecorder();
+
+      // Real-time VAD + Rolling 2.2s continuous speech slicer (no waiting for whole speech to end!)
+      const buf = new Uint8Array(analyser.frequencyBinCount);
+      const monitorLoop = () => {
+        if (!httpsVoice.active || !liveEngine.analyser) return;
+        liveEngine.analyser.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) {
+          const v = (buf[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / buf.length);
+        const pct = Math.min(100, Math.round(rms * 380));
+        const bar = document.getElementById('mic-level-bar');
+        if (bar) bar.style.width = `${pct}%`;
+
+        const now = performance.now();
+        if (!httpsVoice.ttsPlaying && rms > 0.026) {
+          if (!httpsVoice.speaking) {
+            httpsVoice.speaking = true;
+            httpsVoice.speechStartTs = now;
+          }
+          httpsVoice.silenceStart = 0;
+          // Rolling slice every 2.2 seconds during continuous speech for simultaneous live translation!
+          if (now - httpsVoice.speechStartTs > 2200 && httpsVoice.recorder && httpsVoice.recorder.state === 'recording') {
+            httpsVoice.speechStartTs = now;
+            try { httpsVoice.recorder.stop(); } catch (e) {}
+          }
+        } else if (httpsVoice.speaking) {
+          if (!httpsVoice.silenceStart) httpsVoice.silenceStart = now;
+          // Quick 0.55s pause slice for snappy turn-taking
+          if (now - httpsVoice.silenceStart > 550 && httpsVoice.recorder && httpsVoice.recorder.state === 'recording') {
+            httpsVoice.speaking = false;
+            httpsVoice.speechStartTs = 0;
+            httpsVoice.silenceStart = 0;
+            try { httpsVoice.recorder.stop(); } catch (e) {}
+          }
+        }
+        liveEngine.meterRaf = requestAnimationFrame(monitorLoop);
+      };
+      monitorLoop();
+
+      updateLiveStatusUI('active', `실시간 자동감지 통역 중 (${getLangName(state.srcLang)} ↔ ${getLangName(state.tgtLang)})`);
+      showToast('양방향 자동감지 실시간 통역을 시작했습니다');
+    }
+
+    function parseTwoLineStream(text) {
+      const lines = String(text || '').split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return { skip: true, dir: 'me', detectedLang: '', orig: '', trans: '' };
+      if (lines[0].toUpperCase() === 'SILENCE' || lines[0].toUpperCase() === 'NONE') {
+        return { skip: true, dir: 'me', detectedLang: '', orig: '', trans: '' };
+      }
+      let dir = 'me';
+      let detectedLang = '';
+      let orig = lines[0];
+      const parts = orig.split('|').map(p => p.trim());
+      if (parts.length >= 3 && /^(ME|OTHER)$/i.test(parts[0])) {
+        dir = parts[0].toUpperCase() === 'OTHER' ? 'other' : 'me';
+        detectedLang = parts[1];
+        orig = parts.slice(2).join(' | ').trim();
+      } else if (parts.length >= 2 && /^(ME|OTHER)$/i.test(parts[0])) {
+        dir = parts[0].toUpperCase() === 'OTHER' ? 'other' : 'me';
+        orig = parts.slice(1).join(' | ').trim();
+      } else {
+        dir = detectDirectionFromText(orig);
+      }
+      const trans = lines.slice(1).join(' ').trim();
+      return { skip: false, dir, detectedLang, orig, trans };
+    }
+
+    async function sendHttpsVoiceChunk(blob, mimeType) {
+      httpsVoice.inFlightCount++;
+      const box = document.getElementById('live-streaming-box');
+      box.classList.remove('hidden');
+      document.getElementById('live-stream-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-[#43D9B1] animate-pulse"></span> 실시간 자동감지 · 스트리밍 번역';
+      document.getElementById('live-latency-pill').textContent = '스트리밍';
+      const t0 = performance.now();
+
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(String(r.result || '').split(',')[1] || '');
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+
+        const srcName = getLangName(state.srcLang);
+        const tgtName = getLangName(state.tgtLang);
+        const glossaryLine = state.glossary.length
+          ? `Glossary: ${state.glossary.slice(0, 30).map(g => `${g.src}=${g.tgt}`).join(', ')}. `
+          : '';
+
+        const prompt = `Listen to this short live audio clip and automatically detect WHATEVER language is actually spoken.
+- If the spoken language is ${srcName}: translate naturally into ${tgtName} and tag as ME.
+- If the spoken language is ANY other language (${tgtName}, 영어, 일본어, etc.): translate naturally into ${srcName} and tag as OTHER.
+- If silence or background noise only: output exactly SILENCE
+${glossaryLine}Output strictly 2 plain-text lines ONLY (no JSON, no markdown, no extra text):
+Line 1: ME|<감지된 언어 한국어명>|<exact transcript> OR OTHER|<감지된 언어 한국어명>|<exact transcript>
+Line 2: <natural conversational translation>`;
+
+        const model = getSelectedTextModelId();
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: mimeType.split(';')[0], data: b64 } }
+            ]
+          }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 320 }
+        };
+
+        let fullText = '';
+        try {
+          const res = await fetchGeminiWithEndpointFallback(model, 'streamGenerateContent', payload, undefined, true, 12000);
+          const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+          if (!reader) throw new Error('no reader');
+          const decoder = new TextDecoder();
+          let buffer = '';
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              if (!line.startsWith('data:')) continue;
+              const j = line.slice(5).trim();
+              if (!j) continue;
+              try {
+                const p = JSON.parse(j);
+                const chunk = p.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (chunk) {
+                  fullText += chunk;
+                  const parsedLive = parseTwoLineStream(fullText);
+                  if (!parsedLive.skip) {
+                    document.getElementById('live-stream-input').textContent = parsedLive.orig;
+                    document.getElementById('live-stream-output').textContent = parsedLive.trans || '번역 중...';
+                    document.getElementById('face-original-text').textContent = parsedLive.orig;
+                    if (parsedLive.trans) document.getElementById('face-translated-text').textContent = parsedLive.trans;
+                    document.getElementById('live-latency-pill').textContent = `${Math.round(performance.now() - t0)}ms`;
+                  }
+                }
+              } catch (e) {}
+            }
+          }
+          if (!fullText.trim()) throw new Error('empty sse');
+        } catch (sseErr) {
+          const res2 = await fetchGeminiWithEndpointFallback(model, 'generateContent', payload, undefined, false, 12000);
+          const data2 = await res2.json();
+          fullText = (data2.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        }
+
+        const parsed = parseTwoLineStream(fullText);
+        if (!parsed.skip && (parsed.orig || parsed.trans)) {
+          state.liveMessages.push({
+            id: 'hv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            direction: parsed.dir,
+            detectedLang: parsed.detectedLang || '',
+            original: parsed.orig || '(음성)',
+            translated: parsed.trans || parsed.orig,
+            time: formatTimeNow(),
+            edited: false
+          });
+          document.getElementById('face-original-text').textContent = parsed.orig;
+          document.getElementById('face-translated-text').textContent = parsed.trans || parsed.orig;
+          renderLiveFeed();
+
+          if (state.audioOutputOn && parsed.trans && window.speechSynthesis) {
+            try {
+              window.speechSynthesis.cancel();
+              httpsVoice.ttsPlaying = true;
+              const u = new SpeechSynthesisUtterance(parsed.trans);
+              u.lang = getLangBcp47(parsed.dir === 'me' ? state.tgtLang : state.srcLang);
+              const releaseTts = () => { httpsVoice.ttsPlaying = false; };
+              u.onend = releaseTts;
+              u.onerror = releaseTts;
+              setTimeout(releaseTts, 6000);
+              window.speechSynthesis.speak(u);
+            } catch (e) { httpsVoice.ttsPlaying = false; }
+          }
+        }
+      } catch (err) {
+        showLiveError('음성 번역 요청 실패', maskApiKeyInText(err?.message || '연결 오류'));
+      } finally {
+        httpsVoice.inFlightCount = Math.max(0, httpsVoice.inFlightCount - 1);
+        if (httpsVoice.inFlightCount === 0) {
+          box.classList.add('hidden');
+        }
+      }
+    }
+
+    // ==================== STANDALONE MIC HARDWARE DIAGNOSTIC ====================
+    const micDiag = { active: false, stream: null, ctx: null, raf: null, maxPct: 0 };
+
+    async function toggleMicDiagnostic() {
+      if (micDiag.active) {
+        stopMicDiagnostic();
+        return;
+      }
+      if (liveEngine.active) stopLiveSession(true);
+      const btn = document.getElementById('btn-mic-diag');
+      const statusEl = document.getElementById('mic-diag-status');
+      const bar = document.getElementById('mic-diag-bar');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = '이 화면(미리보기 또는 file://)에서는 브라우저가 마이크 API를 차단했습니다. HTTPS 주소나 localhost에서 열어주세요.';
+        return;
+      }
+
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AC();
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (ctx.state === 'suspended') await ctx.resume();
+
+        const track = stream.getAudioTracks()[0];
+        const devLabel = (track && track.label) ? track.label : '기본 마이크';
+        const isMuted = track ? track.muted : false;
+
+        micDiag.active = true;
+        micDiag.stream = stream;
+        micDiag.ctx = ctx;
+        micDiag.maxPct = 0;
+        btn.textContent = '테스트 중지';
+
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+        statusEl.textContent = isMuted
+          ? `감지된 장치: ${devLabel} (주의: 시스템에서 음소거됨)`
+          : `감지된 장치: ${devLabel} — 지금 목소리를 내보세요!`;
+
+        const loop = () => {
+          if (!micDiag.active) return;
+          analyser.getByteTimeDomainData(buf);
+          let sum = 0;
+          for (let i = 0; i < buf.length; i++) {
+            const v = (buf[i] - 128) / 128;
+            sum += v * v;
+          }
+          const rms = Math.sqrt(sum / buf.length);
+          const pct = Math.min(100, Math.round(rms * 420));
+          if (bar) bar.style.width = `${pct}%`;
+          if (pct > micDiag.maxPct) micDiag.maxPct = pct;
+          if (micDiag.maxPct >= 8) {
+            statusEl.textContent = `정상 작동 중! (${devLabel} · 최대 입력 ${micDiag.maxPct}%)`;
+          }
+          micDiag.raf = requestAnimationFrame(loop);
+        };
+        loop();
+      } catch (err) {
+        const name = err?.name || 'Error';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          statusEl.textContent = `권한 차단 (${name}): 브라우저 주소창의 마이크 권한을 '허용'으로 바꿔주세요.`;
+        } else if (name === 'NotFoundError') {
+          statusEl.textContent = `마이크 장치 없음 (${name}): 노트북에 연결된 입력 마이크를 찾을 수 없습니다.`;
+        } else {
+          statusEl.textContent = `마이크 열기 실패 (${name}): ${err?.message || ''}`;
+        }
+        stopMicDiagnostic(true);
+      }
+    }
+
+    function stopMicDiagnostic(keepStatus) {
+      micDiag.active = false;
+      if (micDiag.raf) cancelAnimationFrame(micDiag.raf);
+      micDiag.raf = null;
+      if (micDiag.ctx) { try { micDiag.ctx.close(); } catch (e) {} }
+      micDiag.ctx = null;
+      if (micDiag.stream) { micDiag.stream.getTracks().forEach(t => t.stop()); }
+      micDiag.stream = null;
+      const btn = document.getElementById('btn-mic-diag');
+      const bar = document.getElementById('mic-diag-bar');
+      const statusEl = document.getElementById('mic-diag-status');
+      if (btn) btn.textContent = '마이크 테스트 시작';
+      if (bar) bar.style.width = '0%';
+      if (!keepStatus && statusEl && micDiag.maxPct < 8) {
+        statusEl.textContent = '소리가 감지되지 않았습니다. 노트북 설정(소리 → 입력)에서 기본 마이크와 볼륨을 확인해 주세요.';
+      }
+    }
+
+    function stopLiveSession(isSilent) {
+      liveEngine.active = false;
+      httpsVoice.active = false;
+      if (httpsVoice.recorder && httpsVoice.recorder.state === 'recording') {
+        try { httpsVoice.recorder.stop(); } catch (e) {}
+      }
+      httpsVoice.recorder = null;
+      if (liveEngine.meterRaf) cancelAnimationFrame(liveEngine.meterRaf);
+      liveEngine.meterRaf = null;
+      if (liveEngine.processor) { try { liveEngine.processor.disconnect(); } catch (e) {} }
+      liveEngine.processor = null;
+      if (liveEngine.inputCtx) { try { liveEngine.inputCtx.close(); } catch (e) {} }
+      liveEngine.inputCtx = null;
+      if (liveEngine.micStream) {
+        liveEngine.micStream.getTracks().forEach(t => t.stop());
+      }
+      liveEngine.micStream = null;
+      if (liveEngine.ws) {
+        try { liveEngine.ws.close(); } catch (e) {}
+      }
+      liveEngine.ws = null;
+      finalizeLiveTurn();
+      const bar = document.getElementById('mic-level-bar');
+      if (bar) bar.style.width = '0%';
+      updateLiveStatusUI('idle', '마이크를 눌러 양방향 실시간 통역 시작');
+      if (!isSilent) showToast('실시간 통역을 종료했습니다');
+    }
+
+    function updateStreamingBanner() {
+      const box = document.getElementById('live-streaming-box');
+      const inEl = document.getElementById('live-stream-input');
+      const outEl = document.getElementById('live-stream-output');
+      const hasAny = liveEngine.pendingInputText.trim() || liveEngine.pendingOutputText.trim();
+      if (hasAny) {
+        box.classList.remove('hidden');
+        inEl.textContent = liveEngine.pendingInputText.trim();
+        outEl.textContent = liveEngine.pendingOutputText.trim() || '번역 생성 중...';
+        document.getElementById('face-original-text').textContent = liveEngine.pendingInputText.trim() || '듣고 있습니다...';
+        document.getElementById('face-translated-text').textContent = liveEngine.pendingOutputText.trim() || '번역 중...';
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function finalizeLiveTurn() {
+      const orig = liveEngine.pendingInputText.trim();
+      const trans = liveEngine.pendingOutputText.trim();
+      liveEngine.pendingInputText = '';
+      liveEngine.pendingOutputText = '';
+      liveEngine.turnStartTs = 0;
+      document.getElementById('live-streaming-box').classList.add('hidden');
+
+      if (!orig && !trans) return;
+      const direction = detectDirectionFromText(orig || trans);
+      state.liveMessages.push({
+        id: 'live-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        direction,
+        original: orig || '(음성 입력)',
+        translated: trans || '(번역 결과)',
+        time: formatTimeNow(),
+        edited: false
+      });
+      renderLiveFeed();
+    }
+
+    function updateLiveStatusUI(mode, text) {
+      const micBtn = document.getElementById('btn-live-mic');
+      const idleIcon = document.getElementById('mic-icon-idle');
+      const activeIcon = document.getElementById('mic-icon-active');
+      const statusEl = document.getElementById('live-engine-status');
+      statusEl.textContent = text;
+
+      if (mode === 'active') {
+        micBtn.className = 'relative w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg flex items-center justify-center active:scale-95 transition mic-pulse';
+        idleIcon.classList.add('hidden');
+        activeIcon.classList.remove('hidden');
+      } else if (mode === 'connecting') {
+        micBtn.className = 'relative w-14 h-14 rounded-full bg-amber-500 text-white shadow-lg flex items-center justify-center transition';
+        idleIcon.classList.remove('hidden');
+        activeIcon.classList.add('hidden');
+      } else {
+        micBtn.className = 'relative w-14 h-14 rounded-full bg-[#112740] hover:bg-[#1B3B5E] text-white shadow-lg ring-4 ring-[#43D9B1]/25 flex items-center justify-center active:scale-95 transition';
+        idleIcon.classList.remove('hidden');
+        activeIcon.classList.add('hidden');
+      }
+    }
+
+    function runDemoLiveTurn() {
+      const item = DEMO_TURNS[demoStepIndex % DEMO_TURNS.length];
+      demoStepIndex++;
+      state.liveMessages.push({
+        id: 'demo-' + Date.now(),
+        direction: item.direction,
+        original: item.original,
+        translated: item.translated,
+        time: formatTimeNow(),
+        edited: false
+      });
+      document.getElementById('face-original-text').textContent = item.original;
+      document.getElementById('face-translated-text').textContent = item.translated;
+      renderLiveFeed();
+      showToast('체험 데모 대화가 추가되었습니다');
+    }
+
+    function renderLiveFeed() {
+      const container = document.getElementById('live-feed');
+      if (!state.liveMessages.length) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center px-5 py-8 text-slate-400">
+            <div class="w-16 h-16 rounded-[20px] bg-[#112740] flex items-center justify-center shadow-md ring-4 ring-[#43D9B1]/20 mb-3.5">
+              <svg class="w-9 h-9" viewBox="5 5 435 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M 276.50 27.25 C 274.00 25.33, 270.58 23.42, 268.50 22.25 C 266.57 21.17, 265.83 20.92, 264.00 20.25 C 262.17 19.58, 259.79 18.79, 257.50 18.25 C 255.21 17.71, 253.56 17.04, 250.25 17.00 L 143.25 16.75 C 140.54 16.76, 139.58 16.88, 137.25 17.25 C 134.92 17.62, 132.62 17.83, 129.25 19.00 C 125.88 20.17, 119.79 22.92, 117.00 24.25 C 114.86 25.27, 114.25 25.71, 112.50 27.00 C 110.75 28.29, 108.92 29.62, 106.50 32.00 C 104.08 34.38, 100.21 38.50, 98.00 41.25 C 95.79 44.00, 95.08 45.25, 93.25 48.50 C 91.42 51.75, 88.92 57.83, 87.00 60.75 C 85.17 63.54, 84.70 64.43, 81.75 66.00 L 18.25 97.25 C 17.39 97.69, 17.21 98.29, 17.00 99.00 C 16.79 99.71, 17.00 101.50, 17.00 101.50 C 17.00 101.50, 18.05 102.87, 19.25 103.50 C 22.21 105.04, 27.87 107.29, 34.75 110.75 L 79.50 133.75 C 81.59 134.94, 82.04 136.71, 82.75 138.00 C 83.46 139.29, 83.70 139.86, 83.75 141.50 C 83.88 145.58, 83.25 157.08, 83.50 162.50 C 83.74 167.73, 84.29 170.21, 85.25 174.00 C 86.21 177.79, 87.58 181.71, 89.25 185.25 C 90.92 188.79, 93.58 192.83, 95.25 195.25 C 96.79 197.48, 97.62 198.17, 99.25 199.75 C 100.88 201.33, 102.15 202.84, 105.00 204.75 C 107.92 206.71, 113.92 210.04, 116.75 211.50 C 119.00 212.66, 119.67 212.83, 122.00 213.50 C 124.33 214.17, 127.38 215.08, 130.75 215.50 C 134.12 215.92, 142.25 216.00, 142.25 216.00 L 143.25 214.75 C 143.25 214.75, 142.67 206.25, 142.75 202.75 C 142.83 199.25, 143.25 196.62, 143.75 193.75 C 144.25 190.88, 144.92 188.25, 145.75 185.50 C 146.58 182.75, 147.58 179.96, 148.75 177.25 C 149.92 174.54, 151.12 171.96, 152.75 169.25 C 154.38 166.54, 156.00 164.00, 158.50 161.00 C 161.00 158.00, 165.46 153.46, 167.75 151.25 C 169.60 149.47, 170.08 149.11, 172.25 147.75 C 175.04 146.00, 181.17 142.42, 184.50 140.75 C 187.83 139.08, 189.62 138.58, 192.25 137.75 C 194.88 136.92, 197.75 136.21, 200.25 135.75 C 202.75 135.29, 204.08 135.05, 207.25 135.00 L 246.50 135.00 C 249.21 134.97, 250.12 134.92, 252.50 134.50 C 254.88 134.08, 258.17 133.33, 260.75 132.50 C 263.33 131.67, 265.46 130.83, 268.00 129.50 C 270.54 128.17, 273.71 126.21, 276.00 124.50 C 278.29 122.79, 279.83 121.29, 281.75 119.25 C 283.67 117.21, 285.88 114.50, 287.50 112.25 C 289.12 110.00, 290.46 107.67, 291.50 105.75 C 292.54 103.83, 292.96 103.09, 293.75 100.75 C 294.75 97.79, 296.71 91.62, 297.50 88.00 C 298.29 84.38, 298.42 82.50, 298.50 79.00 C 298.58 75.50, 298.50 70.92, 298.00 67.00 C 297.50 63.08, 296.71 59.33, 295.50 55.50 C 294.29 51.67, 292.75 47.62, 290.75 44.00 C 288.75 40.38, 285.88 36.54, 283.50 33.75 C 281.12 30.96, 279.00 29.17, 276.50 27.25 Z"/><path fill="#43D9B1" fill-rule="evenodd" d="M 427.25 185.50 C 427.25 185.50, 426.45 183.88, 425.25 183.25 L 380.25 160.75 C 378.53 159.86, 377.67 159.33, 376.75 158.25 C 375.83 157.17, 374.86 156.26, 374.75 154.25 L 374.75 122.50 C 374.66 119.10, 374.58 118.25, 373.75 115.00 C 372.92 111.75, 371.08 106.25, 369.75 103.00 C 368.42 99.75, 366.92 97.46, 365.75 95.50 C 364.58 93.54, 364.29 93.02, 362.75 91.25 C 361.08 89.33, 358.00 86.04, 355.75 84.00 C 353.50 81.96, 351.21 80.33, 349.25 79.00 C 347.29 77.67, 346.51 77.04, 344.00 76.00 C 341.29 74.88, 335.83 73.04, 333.00 72.25 C 330.36 71.51, 329.21 71.46, 327.00 71.25 C 324.79 71.04, 319.75 71.00, 319.75 71.00 C 319.75 71.00, 318.78 71.84, 318.75 72.75 C 318.71 73.92, 319.50 75.61, 319.50 78.00 C 319.50 81.08, 319.21 87.42, 318.75 91.25 C 318.29 95.08, 317.54 97.92, 316.75 101.00 C 315.96 104.08, 315.17 106.83, 314.00 109.75 C 312.83 112.67, 311.12 115.96, 309.75 118.50 C 308.38 121.04, 307.38 122.67, 305.75 125.00 C 304.12 127.33, 301.88 130.33, 300.00 132.50 C 298.12 134.67, 297.20 135.77, 294.50 138.00 C 291.62 140.38, 286.08 144.62, 282.75 146.75 C 279.42 148.88, 277.42 149.58, 274.50 150.75 C 271.58 151.92, 268.96 152.96, 265.25 153.75 C 261.54 154.54, 258.15 155.33, 252.25 155.50 L 214.00 155.25 C 210.38 155.29, 209.04 155.38, 206.00 156.00 C 202.96 156.62, 198.83 157.79, 195.75 159.00 C 192.67 160.21, 189.75 161.92, 187.50 163.25 C 185.25 164.58, 184.17 165.33, 182.25 167.00 C 180.33 168.67, 177.67 171.33, 176.00 173.25 C 174.33 175.17, 173.58 176.33, 172.25 178.50 C 170.92 180.67, 169.38 182.83, 168.00 186.25 C 166.62 189.67, 164.79 194.46, 164.00 199.00 C 163.21 203.54, 163.21 209.92, 163.25 213.50 C 163.29 216.68, 163.62 217.71, 164.25 220.50 C 164.88 223.29, 166.04 227.58, 167.00 230.25 C 167.96 232.92, 168.58 234.08, 170.00 236.50 C 171.42 238.92, 173.88 242.62, 175.50 244.75 C 177.12 246.88, 177.92 247.58, 179.75 249.25 C 181.58 250.92, 184.17 253.17, 186.50 254.75 C 188.83 256.33, 191.62 257.75, 193.75 258.75 C 195.88 259.75, 197.12 260.12, 199.25 260.75 C 201.38 261.38, 204.38 262.12, 206.50 262.50 C 208.62 262.88, 209.51 262.99, 212.00 263.00 L 320.00 263.00 C 322.49 262.99, 323.42 262.88, 325.50 262.50 C 327.58 262.12, 329.96 261.54, 332.50 260.75 C 335.04 259.96, 338.38 258.79, 340.75 257.75 C 343.12 256.71, 344.50 256.00, 346.75 254.50 C 349.00 253.00, 352.21 250.50, 354.25 248.75 C 356.29 247.00, 357.25 246.08, 359.00 244.00 C 360.75 241.92, 362.96 239.17, 364.75 236.25 C 366.54 233.33, 368.25 230.00, 369.75 226.50 C 371.25 223.00, 372.58 217.71, 373.75 215.25 C 374.64 213.38, 374.90 212.68, 376.75 211.75 L 425.00 189.50 C 426.08 188.98, 427.00 187.75, 427.00 187.75 L 427.25 185.50 Z"/></svg>
+            </div>
+            <p class="text-[15px] font-extrabold text-[#112740]">TalkShuttle 실시간 동시통역</p>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              하단 마이크를 누르면 <strong class="text-[#112740]">${escapeHTML(getLangName(state.srcLang))} ↔ ${escapeHTML(getLangName(state.tgtLang))}</strong> 언어를 자동 감지해 실시간으로 통역합니다.
+            </p>
+            <p class="text-[11px] text-[#0E8F6D] font-medium mt-3.5 bg-[#E9FBF5] px-3.5 py-1.5 rounded-full border border-[#43D9B1]/40">
+              API 키가 없으면 왼쪽 <strong class="text-[#112740]">체험 데모</strong>로 흐름을 먼저 확인해 보세요
+            </p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.liveMessages.map(m => {
+        const isMe = m.direction === 'me';
+        const fromLabel = m.detectedLang || (isMe ? getLangName(state.srcLang) : getLangName(state.tgtLang));
+        const toLabel = isMe ? getLangName(state.tgtLang) : getLangName(state.srcLang);
+        const label = `${fromLabel} → ${toLabel}`;
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="flex items-center gap-1.5 mb-1 px-1">
+              <span class="text-[10px] font-bold ${isMe ? 'text-[#112740]' : 'text-[#0E8F6D]'}">${escapeHTML(label)}</span>
+              <span class="text-[10px] text-slate-400">${escapeHTML(m.time)}</span>
+            </div>
+            <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-xs ${isMe ? 'bg-[#112740] text-white rounded-tr-sm' : 'bg-white text-[#112740] border border-[#43D9B1]/45 border-l-[3px] border-l-[#43D9B1] rounded-tl-sm'}">
+              <p class="text-xs ${isMe ? 'text-[#A8EBD8]' : 'text-slate-500'} leading-snug">${escapeHTML(m.original)}</p>
+              <p class="text-[15px] font-bold leading-snug mt-1">${highlightKeyEntities(m.translated, isMe)}</p>
+            </div>
+          </div>`;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function clearLiveFeed() {
+      state.liveMessages = [];
+      renderLiveFeed();
+      showToast('현재 대화 화면을 비웠습니다');
+    }
+
+    function toggleAudioOutput() {
+      state.audioOutputOn = !state.audioOutputOn;
+      if (!state.audioOutputOn) stopPlaybackNow();
+      saveState();
+      syncLiveControlPills();
+    }
+
+    function toggleNoiseSuppression() {
+      state.noiseSuppressionOn = !state.noiseSuppressionOn;
+      saveState();
+      syncLiveControlPills();
+      if (liveEngine.active) {
+        showToast('다음 통역 연결부터 기기 소음억제 설정이 적용됩니다');
+      }
+    }
+
+    function syncLiveControlPills() {
+      const audioBtn = document.getElementById('btn-toggle-audio-out');
+      const audioIcon = document.getElementById('audio-out-icon');
+      const audioLabel = document.getElementById('audio-out-label');
+      if (state.audioOutputOn) {
+        audioBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#112740]/8 text-[#112740] border border-[#112740]/15 transition';
+        audioIcon.textContent = '🔊';
+        audioLabel.textContent = '음성 출력';
+      } else {
+        audioBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 transition';
+        audioIcon.textContent = '🔇';
+        audioLabel.textContent = '자막만 보기';
+      }
+
+      const noiseBtn = document.getElementById('btn-toggle-noise');
+      const noiseLabel = document.getElementById('noise-label');
+      if (state.noiseSuppressionOn) {
+        noiseBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/50 transition';
+        noiseLabel.textContent = '소음억제 ON';
+      } else {
+        noiseBtn.className = 'whitespace-nowrap flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 transition';
+        noiseLabel.textContent = '소음억제 OFF';
+      }
+    }
+
+    // ==================== GEMINI REST / SSE HELPERS (AI STUDIO + VERTEX AQ. AUTO-ROUTING) ====================
+    let preferredEndpointMode = 'aistudio'; // 'aistudio' | 'vertex'
+
+    function sanitizeApiKey(raw) {
+      // Strip all whitespace, invisible Unicode (ZWSP/BOM), quotes, and non-ASCII characters
+      return String(raw || '').replace(/[^\x21-\x7E]/g, '').replace(/^["'`]+|["'`]+$/g, '');
+    }
+
+    function maskApiKeyInText(msg) {
+      return String(msg || '').replace(/key=[^&'"\s]+/gi, 'key=***').replace(/AQ\.[A-Za-z0-9._-]+/g, 'AQ.***').replace(/AIza[A-Za-z0-9._-]+/g, 'AIza***');
+    }
+
+    function getSelectedTextModelId() {
+      if (state.textModelTier === 'flash') return 'gemini-3.8-flash';
+      return 'gemini-3.5-flash-lite';
+    }
+
+    function buildRestUrl(model, action, mode, isSse = false) {
+      const sseQuery = isSse ? '?alt=sse' : '';
+      if (mode === 'vertex') {
+        return `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:${action}${sseQuery}`;
+      }
+      return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${action}${sseQuery}`;
+    }
+
+    async function fetchGeminiWithEndpointFallback(model, action, payload, signal, isSse = false, timeoutMs = 12000) {
+      const cleanKey = sanitizeApiKey(state.apiKey);
+      if (!cleanKey || !/^[\x21-\x7E]+$/.test(cleanKey)) {
+        throw new Error('유효한 영문/숫자 API 키가 아닙니다. 설정에서 키를 다시 붙여넣어 주세요.');
+      }
+      state.apiKey = cleanKey;
+      const isAQ = cleanKey.startsWith('AQ.');
+      const modes = isAQ
+        ? (preferredEndpointMode === 'vertex' ? ['vertex', 'aistudio'] : ['aistudio', 'vertex'])
+        : ['aistudio'];
+
+      const modeErrors = [];
+      for (const mode of modes) {
+        const url = buildRestUrl(model, action, mode, isSse);
+        const label = mode === 'vertex' ? 'Vertex AI' : 'AI Studio';
+        try {
+          // Pass strictly ASCII-validated key once via x-goog-api-key header (official 2026 AQ./AIza spec)
+          const res = await fetchWithRetry(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': cleanKey
+            },
+            signal,
+            body: JSON.stringify(payload)
+          }, timeoutMs);
+          if (res.ok) {
+            preferredEndpointMode = mode;
+            return res;
+          }
+          let errDetail = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.clone().json();
+            if (errJson?.error?.message) errDetail = `HTTP ${res.status} (${errJson.error.message})`;
+          } catch (e) {}
+          modeErrors.push(`[${label}] ${maskApiKeyInText(errDetail)}`);
+          if (!(res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404)) {
+            break;
+          }
+        } catch (err) {
+          if (signal && signal.aborted) throw err;
+          modeErrors.push(`[${label}] ${maskApiKeyInText(err?.message || '네트워크 연결 실패')}`);
+        }
+      }
+      throw new Error(modeErrors.join(' / '));
+    }
+
+    async function fetchWithRetry(url, options, timeoutMs = 10000) {
+      let lastErr;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const timerCtrl = new AbortController();
+        const tid = setTimeout(() => timerCtrl.abort(), timeoutMs);
+        const signals = options.signal ? [options.signal, timerCtrl.signal] : [timerCtrl.signal];
+        const combinedSignal = (typeof AbortSignal !== 'undefined' && AbortSignal.any)
+          ? AbortSignal.any(signals)
+          : (options.signal || timerCtrl.signal);
+        try {
+          const res = await fetch(url, { ...options, signal: combinedSignal });
+          clearTimeout(tid);
+          if (res.ok || (res.status >= 400 && res.status < 500)) return res;
+          lastErr = new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          clearTimeout(tid);
+          if (options.signal && options.signal.aborted) throw err;
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('네트워크 오류');
+    }
+
+    function safeParseGeminiJSON(rawText) {
+      const cleaned = String(rawText || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      if (!cleaned) return {};
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        // Recover partial fields if model output was truncated mid-string
+        const pick = (key) => {
+          const m = cleaned.match(new RegExp('"' + key + '"\\s*:\\s*"([^"]*)'));
+          return m ? m[1].replace(/\\n/g, ' ').replace(/\\"/g, '"') : '';
+        };
+        const orig = pick('original');
+        const trans = pick('translated');
+        const back = pick('back');
+        if (orig || trans || back) {
+          return { original: orig, translated: trans, back, direction: pick('direction') || 'me' };
+        }
+        return { original: '', translated: cleaned.replace(/[{}"\\]/g, '').trim(), direction: 'me' };
+      }
+    }
+
+    async function callGeminiJSON(partsOrText, maxTokens = 900) {
+      const model = getSelectedTextModelId();
+      const parts = Array.isArray(partsOrText) ? partsOrText : [{ text: partsOrText }];
+      const body = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: maxTokens,
+          responseMimeType: 'application/json'
+        }
+      };
+      const res = await fetchGeminiWithEndpointFallback(model, 'generateContent', body, undefined, false, 15000);
+      const data = await res.json();
+      const rawText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '{}').trim();
+      return safeParseGeminiJSON(rawText);
+    }
+
+    // ==================== TAB 2: TEXT TRANSLATION (SSE STREAMING) ====================
+    function setTone(t) {
+      state.tone = t;
+      saveState();
+      document.querySelectorAll('.tone-btn').forEach(btn => {
+        const active = btn.dataset.tone === t;
+        btn.className = active
+          ? 'tone-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-[#112740] text-white border-[#112740] shadow-sm'
+          : 'tone-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-[#112740]/12';
+      });
+    }
+
+    function fillQuickPhrase(txt) {
+      document.getElementById('text-input').value = txt;
+      translateTextNow();
+    }
+
+    function clearTextInput() {
+      document.getElementById('text-input').value = '';
+      document.getElementById('back-translation-box').classList.add('hidden');
+    }
+
+    async function translateTextNow() {
+      const input = document.getElementById('text-input').value.trim();
+      if (!input) {
+        showToast('번역할 문장을 입력해 주세요');
+        return;
+      }
+      document.getElementById('back-translation-box').classList.add('hidden');
+
+      if (!state.apiKey.trim()) {
+        // Offline demo fallback
+        const demoMap = {
+          '덜 맵게 해주세요, 고수는 빼주세요.': {
+            main: '麻烦帮我做微辣一点，不要香菜，谢谢！',
+            pron: '마판 방 워 쭤 웨이 라 이디엔, 부야오 샹차이, 셰셰! · Máfán bāng wǒ zuò wēilà yīdiǎn'
+          },
+          '현금 결제하면 50위안 할인되나요?': {
+            main: '如果用现金付款，可以便宜50元吗？',
+            pron: '루궈 융 셴진 푸콴, 커이 피엔이 우스 위안 마?'
+          },
+          '내일 오전 10시에 로비에서 뵐게요.': {
+            main: '明天上午10点在大堂见。',
+            pron: '밍티엔 샹우 스 디엔 짜이 다탕 지엔.'
+          }
+        };
+        const hit = demoMap[input] || {
+          main: `[API 키 필요] "${input}"`,
+          pron: '설정 탭에서 Gemini API 키를 입력하면 모든 문장이 즉시 의역됩니다.'
+        };
+        state.currentTextResult = { src: input, main: hit.main, pron: hit.pron };
+        renderTextResult('데모 응답');
+        return;
+      }
+
+      // Cancel any in-flight translation
+      if (textAbortController) textAbortController.abort();
+      textAbortController = new AbortController();
+
+      const t0 = performance.now();
+      const toneDesc = state.tone === 'casual' ? 'friendly everyday casual' : state.tone === 'business' ? 'polite light-business' : 'natural travel & restaurant';
+      const srcName = getLangName(state.srcLang);
+      const tgtName = getLangName(state.tgtLang);
+      const needHangulPron = state.tgtLang !== 'ko';
+      const glossaryLine = state.glossary.length
+        ? `Glossary: ${state.glossary.slice(0, 30).map(g => `${g.src}=${g.tgt}`).join(', ')}.`
+        : '';
+
+      const prompt = `Translate from ${srcName} to ${tgtName} in a ${toneDesc} tone. Avoid stiff literal translation. ${glossaryLine}
+Output strictly 2 lines only (no labels, no markdown):
+Line 1: Natural ${tgtName} translation
+Line 2: ${needHangulPron ? 'Korean Hangul phonetic pronunciation (if Chinese, include Hangul + Pinyin separated by ·)' : 'Leave blank'}
+Text: ${input}`;
+
+      const model = getSelectedTextModelId();
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: state.fastMode ? 180 : 320
+        }
+      };
+
+      document.getElementById('text-result-main').textContent = '번역 중...';
+      document.getElementById('text-result-pron').textContent = '';
+
+      try {
+        let fullText = '';
+        try {
+          const res = await fetchGeminiWithEndpointFallback(model, 'streamGenerateContent', payload, textAbortController.signal, true, 12000);
+          const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+          if (!reader) throw new Error('no stream reader');
+          const decoder = new TextDecoder();
+          let buffer = '';
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              if (!line.startsWith('data:')) continue;
+              const jsonStr = line.slice(5).trim();
+              if (!jsonStr) continue;
+              try {
+                const parsed = JSON.parse(jsonStr);
+                const chunk = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (chunk) {
+                  fullText += chunk;
+                  const outLines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+                  state.currentTextResult = { src: input, main: outLines[0] || '', pron: outLines[1] || '' };
+                  renderTextResult(`${Math.round(performance.now() - t0)}ms`);
+                }
+              } catch (e) {}
+            }
+          }
+          if (!fullText.trim()) throw new Error('empty sse response');
+        } catch (sseErr) {
+          if (sseErr.name === 'AbortError') throw sseErr;
+          // Fallback to standard non-streaming generateContent
+          const res2 = await fetchGeminiWithEndpointFallback(model, 'generateContent', payload, textAbortController.signal, false, 12000);
+          const data2 = await res2.json();
+          fullText = data2.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const outLines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+          state.currentTextResult = { src: input, main: outLines[0] || '(응답 없음)', pron: outLines[1] || '' };
+          renderTextResult(`${Math.round(performance.now() - t0)}ms`);
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        const msg = maskApiKeyInText(err?.message || '연결 실패');
+        document.getElementById('text-result-main').textContent = '번역 실패';
+        document.getElementById('text-result-pron').textContent = msg;
+        showToast(msg.slice(0, 60));
+      }
+    }
+
+    function renderTextResult(latencyText) {
+      document.getElementById('text-result-badge').textContent = `${getLangName(state.tgtLang)} · 자연스러운 의역`;
+      document.getElementById('text-result-main').innerHTML = highlightKeyEntities(state.currentTextResult.main, false);
+      document.getElementById('text-result-pron').textContent = state.currentTextResult.pron || '';
+      if (latencyText) {
+        document.getElementById('text-latency-label').textContent = latencyText;
+      }
+    }
+
+    async function runBackTranslation() {
+      const box = document.getElementById('back-translation-box');
+      if (!state.apiKey.trim()) {
+        box.classList.remove('hidden');
+        box.textContent = '역번역 확인은 설정에서 Gemini API 키를 입력한 뒤 사용할 수 있습니다.';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.textContent = '역번역 확인 중...';
+      try {
+        const res = await callGeminiJSON(
+          `Translate this ${getLangName(state.tgtLang)} sentence back into ${getLangName(state.srcLang)} faithfully so the user can verify nuance. Return JSON {"back": "..."}.\nSentence: ${state.currentTextResult.main}`,
+          150
+        );
+        box.innerHTML = `<strong class="text-slate-700">역번역:</strong> ${escapeHTML(res.back || '')}`;
+      } catch (e) {
+        box.textContent = '역번역 확인에 실패했습니다.';
+      }
+    }
+
+    function speakTextResult() {
+      if (!window.speechSynthesis || !state.currentTextResult.main) {
+        showToast('이 브라우저에서는 음성 읽기를 지원하지 않습니다');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(state.currentTextResult.main);
+        u.lang = getLangBcp47(state.tgtLang);
+        u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast('음성 재생에 실패했습니다');
+      }
+    }
+
+    function copyTextResult() {
+      copyTextSafe(state.currentTextResult.main);
+    }
+
+    function toggleFavoriteCurrent() {
+      const cur = state.currentTextResult;
+      if (!cur.main) return;
+      const exists = state.favorites.findIndex(f => f.tgt === cur.main);
+      if (exists >= 0) {
+        state.favorites.splice(exists, 1);
+        showToast('즐겨찾기에서 제거했습니다');
+      } else {
+        state.favorites.unshift({
+          id: 'fav-' + Date.now(),
+          src: cur.src || document.getElementById('text-input').value.trim(),
+          tgt: cur.main,
+          pron: cur.pron,
+          lang: state.tgtLang
+        });
+        showToast('즐겨찾기에 저장했습니다');
+      }
+      saveState();
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      document.getElementById('fav-count').textContent = `${state.favorites.length}개`;
+      const el = document.getElementById('favorites-list');
+      if (!state.favorites.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">저장된 표현이 없습니다.</p>';
+        return;
+      }
+      el.innerHTML = state.favorites.map(f => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-2">
+          <button type="button" onclick="loadFavorite('${escapeHTML(f.id)}')" class="text-left min-w-0 flex-1">
+            <p class="text-xs font-bold text-slate-800 truncate">${escapeHTML(f.tgt)}</p>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHTML(f.src)}</p>
+          </button>
+          <button type="button" onclick="removeFavorite('${escapeHTML(f.id)}')" class="text-slate-400 hover:text-rose-500 text-xs px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function loadFavorite(id) {
+      const f = state.favorites.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('text-input').value = f.src;
+      state.currentTextResult = { src: f.src, main: f.tgt, pron: f.pron || '' };
+      renderTextResult('즐겨찾기');
+    }
+
+    function removeFavorite(id) {
+      state.favorites = state.favorites.filter(x => x.id !== id);
+      saveState();
+      renderFavorites();
+    }
+
+    // ==================== TAB 3: SESSIONS, SUMMARY & TXT EXPORT ====================
+    function saveCurrentConversation() {
+      if (!state.liveMessages.length) {
+        showToast('저장할 대화 내용이 없습니다');
+        return;
+      }
+      const firstLine = state.liveMessages[0].original.slice(0, 22);
+      const newSess = {
+        id: 'sess-' + Date.now(),
+        isSample: false,
+        title: `${firstLine}${state.liveMessages[0].original.length > 22 ? '…' : ''}`,
+        date: formatNowString(),
+        srcLang: state.srcLang,
+        tgtLang: state.tgtLang,
+        messages: JSON.parse(JSON.stringify(state.liveMessages)),
+        summary: {
+          confirmed: ['대화 기록 저장 완료 (상단 "요약 갱신"으로 AI 회의록 생성)'],
+          pending: [],
+          todos: []
+        }
+      };
+      state.sessions.unshift(newSess);
+      saveState();
+      showToast('대화가 기록·요약 탭에 저장되었습니다');
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const q = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+      const container = document.getElementById('history-cards');
+      const filtered = state.sessions.filter(s => {
+        if (!q) return true;
+        if (s.title.toLowerCase().includes(q)) return true;
+        return s.messages.some(m => m.original.toLowerCase().includes(q) || m.translated.toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="text-center py-12 text-xs text-slate-400">저장된 대화 기록이 없습니다.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const isConfirming = deleteConfirmId === s.id;
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs flex items-start justify-between gap-2">
+            <button type="button" onclick="openSessionDetail('${escapeHTML(s.id)}')" class="flex-1 text-left min-w-0">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E9FBF5] text-[#0E8F6D] border border-[#43D9B1]/40">${escapeHTML(getLangName(s.srcLang))} ↔ ${escapeHTML(getLangName(s.tgtLang))}</span>
+                <span class="text-[10px] text-slate-400">${escapeHTML(s.date)}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-800 truncate">${escapeHTML(s.title)}</p>
+              <p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHTML(s.messages[0]?.translated || '')}</p>
+            </button>
+            <button type="button" onclick="deleteSessionStep('${escapeHTML(s.id)}')" class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold transition ${isConfirming ? 'bg-rose-600 text-white' : 'text-slate-400 hover:bg-slate-100 hover:text-rose-600'}">
+              ${isConfirming ? '삭제 확인' : '삭제'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function deleteSessionStep(id) {
+      if (deleteConfirmId === id) {
+        state.sessions = state.sessions.filter(s => s.id !== id);
+        deleteConfirmId = null;
+        saveState();
+        renderHistoryList();
+        showToast('기록을 삭제했습니다');
+      } else {
+        deleteConfirmId = id;
+        renderHistoryList();
+        setTimeout(() => {
+          if (deleteConfirmId === id) {
+            deleteConfirmId = null;
+            renderHistoryList();
+          }
+        }, 3000);
+      }
+    }
+
+    function openSessionDetail(id) {
+      activeSessionId = id;
+      document.getElementById('history-list-view').classList.add('hidden');
+      document.getElementById('history-detail-view').classList.remove('hidden');
+      renderSessionDetail();
+    }
+
+    function closeSessionDetail() {
+      activeSessionId = null;
+      document.getElementById('history-detail-view').classList.add('hidden');
+      document.getElementById('history-list-view').classList.remove('hidden');
+      renderHistoryList();
+    }
+
+    function renderSessionDetail() {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess) return;
+      const body = document.getElementById('history-detail-body');
+      const sum = sess.summary || { confirmed: [], pending: [], todos: [] };
+
+      body.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+          <div>
+            <span class="text-[10px] font-bold text-[#0E8F6D]">${escapeHTML(sess.date)} · ${escapeHTML(getLangName(sess.srcLang))} ↔ ${escapeHTML(getLangName(sess.tgtLang))}</span>
+            <h2 class="text-base font-extrabold text-[#112740] mt-0.5">${escapeHTML(sess.title)}</h2>
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 class="text-xs font-extrabold text-[#0E8F6D]">협의 완료 사항</h3>
+            ${sum.confirmed && sum.confirmed.length
+              ? `<ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">${sum.confirmed.map(c => `<li>${highlightKeyEntities(c, false)}</li>`).join('')}</ul>`
+              : '<p class="text-xs text-slate-400">정리된 항목이 없습니다.</p>'}
+          </div>
+
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-extrabold text-amber-700">미확정 · 보류 사항</h3>
+            ${sum.pending && sum.pending.length
+              ? `<div class="space-y-1">${sum.pending.map(p => `<div class="flex justify-between text-xs gap-2"><span class="font-bold text-slate-700">${escapeHTML(p.item)}</span><span class="text-slate-600 text-right">${highlightKeyEntities(p.status, false)}</span></div>`).join('')}</div>`
+              : '<p class="text-xs text-slate-400">미확정 항목이 없습니다.</p>'}
+          </div>
+
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-extrabold text-[#112740]">후속 업무 체크리스트</h3>
+            ${sum.todos && sum.todos.length
+              ? `<div class="space-y-1.5">${sum.todos.map((t, idx) => `
+                  <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodoItem(${idx})" class="mt-0.5 accent-[#112740]" />
+                    <span class="${t.done ? 'line-through text-slate-400' : ''}">${escapeHTML(t.text)}</span>
+                  </label>`).join('')}</div>`
+              : '<p class="text-xs text-slate-400">후속 업무가 없습니다.</p>'}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800">전체 대화 (탭하여 오역 수정)</h3>
+            <span class="text-[11px] text-slate-400">${sess.messages.length}턴</span>
+          </div>
+          <div class="space-y-2">
+            ${sess.messages.map((m, idx) => `
+              <button type="button" onclick="openEditModal(${idx})" class="w-full text-left p-2.5 rounded-xl bg-[#FBF9F8] hover:bg-[#E9FBF5]/60 border border-[#112740]/10 transition">
+                <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5">
+                  <span class="font-bold ${m.direction === 'me' ? 'text-[#112740]' : 'text-[#0E8F6D]'}">${m.direction === 'me' ? '나' : '상대'}</span>
+                  <span>${escapeHTML(m.time)}${m.edited ? ' · 수정됨' : ''}</span>
+                </div>
+                <p class="text-xs text-slate-500">${escapeHTML(m.original)}</p>
+                <p class="text-sm font-bold text-slate-900 mt-0.5">${highlightKeyEntities(m.translated, false)}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTodoItem(idx) {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess || !sess.summary?.todos?.[idx]) return;
+      sess.summary.todos[idx].done = !sess.summary.todos[idx].done;
+      saveState();
+      renderSessionDetail();
+    }
+
+    function openEditModal(msgIdx) {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess || !sess.messages[msgIdx]) return;
+      editTarget = { sessId: sess.id, msgIdx };
+      document.getElementById('edit-msg-orig').textContent = sess.messages[msgIdx].original;
+      document.getElementById('edit-msg-input').value = sess.messages[msgIdx].translated;
+      document.getElementById('modal-edit-msg').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editTarget = null;
+      document.getElementById('modal-edit-msg').classList.add('hidden');
+    }
+
+    function saveEditedMessage() {
+      if (!editTarget) return;
+      const sess = state.sessions.find(s => s.id === editTarget.sessId);
+      if (!sess) return;
+      const val = document.getElementById('edit-msg-input').value.trim();
+      if (!val) return;
+      sess.messages[editTarget.msgIdx].translated = val;
+      sess.messages[editTarget.msgIdx].edited = true;
+      saveState();
+      closeEditModal();
+      renderSessionDetail();
+      showToast('번역을 수정했습니다. 필요하면 "요약 갱신"을 눌러주세요');
+    }
+
+    async function refreshSessionSummary() {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess) return;
+      if (!state.apiKey.trim()) {
+        showToast('AI 요약 갱신은 설정에서 API 키를 입력한 뒤 사용할 수 있습니다');
+        return;
+      }
+      showToast('AI 회의록 요약을 갱신하는 중...');
+      const transcript = sess.messages.map(m => `[${m.direction === 'me' ? '나' : '상대'}] 원문: ${m.original} / 번역: ${m.translated}`).join('\n');
+      try {
+        const result = await callGeminiJSON(
+          `Summarize this bilingual conversation in Korean JSON with keys:
+{"confirmed": ["string"], "pending": [{"item": "string", "status": "string"}], "todos": [{"text": "string", "done": false}]}
+Conversation:\n${transcript}`,
+          500
+        );
+        sess.summary = {
+          confirmed: Array.isArray(result.confirmed) ? result.confirmed : [],
+          pending: Array.isArray(result.pending) ? result.pending : [],
+          todos: Array.isArray(result.todos) ? result.todos.map(t => ({ text: t.text || String(t), done: false })) : []
+        };
+        saveState();
+        renderSessionDetail();
+        showToast('요약이 최신 대화 기준으로 갱신되었습니다');
+      } catch (e) {
+        showToast('요약 갱신에 실패했습니다');
+      }
+    }
+
+    function buildSessionPlainText(sess) {
+      const sum = sess.summary || { confirmed: [], pending: [], todos: [] };
+      const lines = [
+        `[TalkShuttle 대화 기록] ${sess.title}`,
+        `일시: ${sess.date} (${getLangName(sess.srcLang)} ↔ ${getLangName(sess.tgtLang)})`,
+        '',
+        '=== 협의 완료 사항 ===',
+        ...(sum.confirmed.length ? sum.confirmed.map(c => `- ${c}`) : ['- 없음']),
+        '',
+        '=== 미확정 · 보류 사항 ===',
+        ...(sum.pending.length ? sum.pending.map(p => `- ${p.item}: ${p.status}`) : ['- 없음']),
+        '',
+        '=== 후속 업무 ===',
+        ...(sum.todos.length ? sum.todos.map(t => `- [${t.done ? 'x' : ' '}] ${t.text}`) : ['- 없음']),
+        '',
+        '=== 전체 대화 ===',
+        ...sess.messages.map(m => `[${m.time}] ${m.direction === 'me' ? '나' : '상대'}\n  원문: ${m.original}\n  번역: ${m.translated}`)
+      ];
+      return lines.join('\n');
+    }
+
+    function copySessionText() {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess) return;
+      copyTextSafe(buildSessionPlainText(sess));
+    }
+
+    function downloadSessionTXT() {
+      const sess = state.sessions.find(s => s.id === activeSessionId);
+      if (!sess) return;
+      const blob = new Blob([buildSessionPlainText(sess)], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TalkShuttle_${sess.date.replace(/[:.\s]/g, '_')}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('TXT 파일을 저장했습니다');
+    }
+
+    // ==================== TAB 4: SETTINGS ====================
+    function saveApiKey() {
+      const raw = document.getElementById('input-api-key').value;
+      const cleaned = sanitizeApiKey(raw);
+      const removedJunk = raw.trim().length !== cleaned.length;
+      state.apiKey = cleaned;
+      document.getElementById('input-api-key').value = cleaned;
+      saveState();
+      updateApiStatusBadge();
+      if (!cleaned) showToast('API 키를 지웠습니다');
+      else if (removedJunk) showToast('API 키의 공백/특수문자를 정리해 저장했습니다');
+      else showToast('API 키를 저장했습니다');
+    }
+
+    async function verifyApiKey() {
+      const cleaned = sanitizeApiKey(document.getElementById('input-api-key').value);
+      if (!cleaned) {
+        showToast('유효한 API 키를 먼저 입력해 주세요');
+        return;
+      }
+      state.apiKey = cleaned;
+      document.getElementById('input-api-key').value = cleaned;
+      saveState();
+      const badge = document.getElementById('api-verify-badge');
+      badge.textContent = '확인 중...';
+      badge.className = 'text-[11px] font-bold text-amber-600';
+      const t0 = performance.now();
+      try {
+        await fetchGeminiWithEndpointFallback('gemini-3.5-flash-lite', 'generateContent', {
+          contents: [{ role: 'user', parts: [{ text: 'ping' }] }],
+          generationConfig: { maxOutputTokens: 4 }
+        }, undefined, false, 10000);
+        const ms = Math.round(performance.now() - t0);
+        badge.textContent = `연결 정상 (${ms}ms · ${preferredEndpointMode === 'vertex' ? 'Vertex' : 'AI Studio'})`;
+        badge.className = 'text-[11px] font-bold text-emerald-600';
+        updateApiStatusBadge(true);
+        showToast(`API 연결 확인 완료 (${ms}ms)`);
+      } catch (e) {
+        const errMsg = maskApiKeyInText(e?.message || '연결 실패');
+        badge.textContent = errMsg.slice(0, 26);
+        badge.className = 'text-[11px] font-bold text-rose-600';
+        showToast(errMsg.slice(0, 70));
+      }
+    }
+
+    function updateApiStatusBadge(verified = false) {
+      const dot = document.getElementById('status-dot');
+      const txt = document.getElementById('status-text');
+      if (state.apiKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-[#43D9B1]';
+        txt.textContent = verified ? 'Live 준비됨' : 'API 연결됨';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'API 키 필요';
+      }
+    }
+
+    function saveLiveSettings() {
+      state.liveModel = document.getElementById('select-live-model').value;
+      state.liveVoice = document.getElementById('select-live-voice').value;
+      state.fastMode = document.getElementById('chk-fast-mode').checked;
+      saveState();
+      showToast('설정을 저장했습니다');
+    }
+
+    function setTextModelTier(tier) {
+      state.textModelTier = tier;
+      saveState();
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const active = btn.dataset.tier === tier;
+        btn.className = active
+          ? 'tier-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-[#112740] text-white border-[#112740] shadow-xs'
+          : 'tier-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-[#F4F6F9] text-slate-600 border-[#112740]/12';
+      });
+    }
+
+    function renderSettingsLangs() {
+      const el = document.getElementById('settings-lang-list');
+      el.innerHTML = LANGUAGES.map(l => {
+        const checked = state.enabledLangs.includes(l.code);
+        return `
+          <label class="flex items-center justify-between p-2.5 rounded-xl border ${checked ? 'border-[#43D9B1]/60 bg-[#E9FBF5]/60' : 'border-[#112740]/10 bg-[#F4F6F9]'} cursor-pointer">
+            <span class="text-xs font-bold text-[#112740]">${escapeHTML(l.name)} <span class="text-[10px] font-normal text-slate-400">${escapeHTML(l.native)}</span></span>
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleEnabledLang('${l.code}')" class="accent-[#112740]" />
+          </label>`;
+      }).join('');
+    }
+
+    function toggleEnabledLang(code) {
+      if (state.enabledLangs.includes(code)) {
+        if (state.enabledLangs.length <= 2) {
+          showToast('최소 2개 언어는 켜져 있어야 합니다');
+          renderSettingsLangs();
+          return;
+        }
+        state.enabledLangs = state.enabledLangs.filter(c => c !== code);
+      } else {
+        state.enabledLangs.push(code);
+      }
+      if (!state.enabledLangs.includes(state.srcLang)) state.srcLang = state.enabledLangs[0];
+      if (!state.enabledLangs.includes(state.tgtLang) || state.tgtLang === state.srcLang) {
+        state.tgtLang = state.enabledLangs.find(c => c !== state.srcLang) || state.enabledLangs[0];
+      }
+      saveState();
+      populateLangSelects();
+      renderSettingsLangs();
+    }
+
+    function addGlossaryTerm() {
+      const srcEl = document.getElementById('glossary-src');
+      const tgtEl = document.getElementById('glossary-tgt');
+      const src = srcEl.value.trim();
+      const tgt = tgtEl.value.trim();
+      if (!src || !tgt) {
+        showToast('원문과 번역 용어를 모두 입력해 주세요');
+        return;
+      }
+      if (state.glossary.length >= 30) {
+        showToast('속도 유지를 위해 용어는 최대 30개까지 등록할 수 있습니다');
+        return;
+      }
+      state.glossary.push({ src, tgt });
+      srcEl.value = '';
+      tgtEl.value = '';
+      saveState();
+      renderGlossary();
+    }
+
+    function removeGlossaryTerm(idx) {
+      state.glossary.splice(idx, 1);
+      saveState();
+      renderGlossary();
+    }
+
+    function renderGlossary() {
+      document.getElementById('glossary-count').textContent = `${state.glossary.length} / 30`;
+      const el = document.getElementById('glossary-list');
+      if (!state.glossary.length) {
+        el.innerHTML = '<span class="text-[11px] text-slate-400">등록된 용어가 없습니다.</span>';
+        return;
+      }
+      el.innerHTML = state.glossary.map((g, i) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E9FBF5] text-[#112740] border border-[#43D9B1]/50 text-[11px] font-semibold">
+          ${escapeHTML(g.src)} → ${escapeHTML(g.tgt)}
+          <button type="button" onclick="removeGlossaryTerm(${i})" class="text-[#0E8F6D] hover:text-rose-500 ml-0.5">✕</button>
+        </span>
+      `).join('');
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: 'TalkShuttle',
+        exportedAt: new Date().toISOString(),
+        sessions: state.sessions,
+        favorites: state.favorites,
+        glossary: state.glossary
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TalkShuttle_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('백업 파일을 저장했습니다');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.sessions)) state.sessions = data.sessions;
+          if (Array.isArray(data.favorites)) state.favorites = data.favorites;
+          if (Array.isArray(data.glossary)) state.glossary = data.glossary.slice(0, 30);
+          saveState();
+          renderFavorites();
+          renderHistoryList();
+          renderGlossary();
+          showToast('백업 데이터를 복원했습니다');
+        } catch (e) {
+          showToast('올바른 백업 JSON 파일이 아닙니다');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function clearSampleData() {
+      state.sessions = state.sessions.filter(s => !s.isSample);
+      state.liveMessages = [];
+      saveState();
+      renderLiveFeed();
+      renderHistoryList();
+      showToast('예시 대화와 샘플 기록을 비웠습니다');
+    }
+
+    // ==================== NAVIGATION & MODALS ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['live', 'text', 'history', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-btn flex flex-col items-center py-1 rounded-xl text-[#112740] bg-[#E9FBF5]/80 font-bold'
+          : 'nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-semibold hover:text-[#112740]/70';
+      });
+      if (tab === 'history') renderHistoryList();
+    }
+
+    function populateLangSelects() {
+      const activeLangs = LANGUAGES.filter(l => state.enabledLangs.includes(l.code));
+      const srcSel = document.getElementById('select-src-lang');
+      const tgtSel = document.getElementById('select-tgt-lang');
+      const opts = activeLangs.map(l => `<option value="${l.code}">${escapeHTML(l.name)}</option>`).join('');
+      srcSel.innerHTML = opts;
+      tgtSel.innerHTML = opts;
+      srcSel.value = state.srcLang;
+      tgtSel.value = state.tgtLang;
+      document.getElementById('text-input-lang-label').textContent = `${getLangName(state.srcLang)} 입력`;
+      document.getElementById('text-result-badge').textContent = `${getLangName(state.tgtLang)} · 자연스러운 의역`;
+    }
+
+    function onLangChange() {
+      const s = document.getElementById('select-src-lang').value;
+      const t = document.getElementById('select-tgt-lang').value;
+      if (s === t) {
+        const prevSrc = state.srcLang;
+        state.srcLang = s;
+        state.tgtLang = prevSrc;
+      } else {
+        state.srcLang = s;
+        state.tgtLang = t;
+      }
+      saveState();
+      populateLangSelects();
+      renderLiveFeed();
+      if (liveEngine.active) {
+        showToast('언어가 변경되어 실시간 세션을 재연결합니다');
+        stopLiveSession(true);
+        setTimeout(() => startLiveSession(), 300);
+      }
+    }
+
+    function swapLanguages() {
+      const tmp = state.srcLang;
+      state.srcLang = state.tgtLang;
+      state.tgtLang = tmp;
+      saveState();
+      populateLangSelects();
+      renderLiveFeed();
+    }
+
+    function openBigCard() {
+      document.getElementById('big-card-lang').textContent = getLangName(state.tgtLang);
+      document.getElementById('big-card-main').textContent = state.currentTextResult.main;
+      document.getElementById('big-card-pron').textContent = state.currentTextResult.pron || '';
+      document.getElementById('modal-big-card').classList.remove('hidden');
+    }
+    function closeBigCard() { document.getElementById('modal-big-card').classList.add('hidden'); }
+
+    function openFaceToFaceModal() { document.getElementById('modal-face').classList.remove('hidden'); }
+    function closeFaceToFaceModal() { document.getElementById('modal-face').classList.add('hidden'); }
+
+    function openApiHelpModal() { document.getElementById('modal-api-help').classList.remove('hidden'); }
+    function closeApiHelpModal() { document.getElementById('modal-api-help').classList.add('hidden'); }
+
+    // ==================== INIT ====================
+    function initApp() {
+      loadState();
+      populateLangSelects();
+      syncLiveControlPills();
+      setTone(state.tone);
+      setTextModelTier(state.textModelTier);
+
+      document.getElementById('input-api-key').value = state.apiKey || '';
+      document.getElementById('select-live-model').value = state.liveModel || 'gemini-4-live';
+      document.getElementById('select-live-voice').value = state.liveVoice || 'Aoede';
+      document.getElementById('chk-fast-mode').checked = !!state.fastMode;
+
+      updateApiStatusBadge(false);
+      renderLiveFeed();
+      renderTextResult('빠른 스트리밍');
+      renderFavorites();
+      renderHistoryList();
+      renderSettingsLangs();
+      renderGlossary();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
